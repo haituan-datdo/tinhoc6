@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<!-- saved from url=(0014)about:internet -->
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f6fe0">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tin học 6">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Hành trình Tin học 6</title>
+<style>
+html, body { margin: 0; padding: 0; }
+body { font-family: "Times New Roman", Times, serif; font-size: 24px; color: #16213e; background: #a9d2f5; }
+.bar { position: fixed; top: 0; left: 0; right: 0; height: 58px; background: #2f6fe0; color: #fff; z-index: 10; border-bottom: 4px solid #1d4fb0; }
+.bar .in { max-width: 1000px; margin: 0 auto; padding: 0 14px; line-height: 58px; }
+.bar .t { float: left; font-weight: bold; font-size: 25px; }
+.bar .r { float: right; }
+.pill { display: inline-block; background: #fff; color: #16213e; border-radius: 22px; padding: 0 16px; line-height: 38px; font-weight: bold; margin-left: 8px; cursor: pointer; }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 78px 14px 40px 14px; }
+.card { background: #fff; border: 4px solid #2f6fe0; border-radius: 20px; padding: 18px 24px; margin: 0 0 18px 0; }
+h1 { font-size: 44px; text-align: center; color: #e8382f; margin: 6px 0; }
+h2 { font-size: 32px; color: #e8382f; margin: 4px 0 10px 0; }
+h3 { font-size: 26px; color: #1d4fb0; margin: 12px 0 6px 0; }
+.sub { text-align: center; margin: 2px 0 8px 0; }
+.note { font-style: italic; color: #3a4668; }
+.btn { font-family: "Times New Roman", Times, serif; font-size: 24px; font-weight: bold; color: #fff; background: #e8382f; border: 0; border-radius: 14px; padding: 10px 24px; cursor: pointer; margin: 4px; }
+.btn.blue { background: #2f6fe0; } .btn.green { background: #1f9d55; } .btn.gray { background: #6b7591; } .btn.orange { background: #e08a00; }
+.btn.small { font-size: 21px; padding: 6px 14px; }
+.center { text-align: center; }
+input.txt, textarea.txt { font-family: "Times New Roman", Times, serif; font-size: 23px; padding: 5px 9px; border: 2px solid #7f8db0; border-radius: 8px; }
+textarea.txt { width: 96%; height: 130px; }
+label.f { display: inline-block; width: 210px; font-weight: bold; }
+.row { margin: 10px 0; }
+.err { color: #c0261e; font-weight: bold; }
+.ok { color: #1f7a4a; font-weight: bold; }
+/* bản đồ */
+.st { display: inline-block; vertical-align: top; width: 290px; margin: 10px; background: #fff; border: 4px solid #2f6fe0; border-radius: 20px; padding: 14px; text-align: center; cursor: pointer; }
+.st:hover { border-color: #e8382f; }
+.st .num { display: inline-block; width: 54px; height: 54px; line-height: 54px; border-radius: 27px; background: #2f6fe0; color: #fff; font-size: 30px; font-weight: bold; }
+.st.done .num { background: #1f9d55; }
+.st .nm { font-size: 27px; font-weight: bold; margin: 8px 0 4px 0; }
+.st .ds { font-size: 21px; color: #3a4668; min-height: 50px; }
+.stars { color: #f2b705; font-size: 28px; letter-spacing: 2px; }
+.stars .off { color: #c9d2e3; }
+/* lựa chọn */
+.opt { display: block; padding: 8px 14px; margin: 8px 0; border: 3px solid #b9c4dc; border-radius: 14px; background: #f5f7fc; cursor: pointer; }
+.opt:hover { border-color: #7fa8f5; }
+.opt.right { background: #d9f5e3; border-color: #1f9d55; font-weight: bold; }
+.opt.wrong { background: #fde2e0; border-color: #e8382f; }
+.opt .L { display: inline-block; width: 38px; height: 38px; line-height: 34px; border-radius: 19px; border: 3px solid #16213e; text-align: center; font-weight: bold; margin-right: 12px; background: #fff; }
+.fb { margin: 10px 0; padding: 10px 14px; border-radius: 12px; }
+.fb.g { background: #d9f5e3; } .fb.r { background: #fde2e0; }
+.lv { display: inline-block; color: #fff; border-radius: 12px; padding: 0 12px; font-size: 21px; font-weight: bold; }
+/* thẻ kiến thức */
+.kc { display: inline-block; vertical-align: top; width: 440px; min-height: 150px; margin: 8px; border: 4px solid #2f6fe0; border-radius: 18px; padding: 12px 16px; background: #eef5ff; cursor: pointer; }
+.kc.open { background: #fff; border-color: #1f9d55; cursor: default; }
+.kc .tt { font-weight: bold; font-size: 26px; color: #1d4fb0; }
+.kc .hint { color: #6b7591; font-style: italic; margin-top: 30px; text-align: center; }
+.env { border: 3px dashed #e08a00; border-radius: 12px; padding: 10px; background: #fff8e6; text-align: center; font-size: 28px; margin: 8px 0; }
+.env b.u { color: #2f6fe0; } .env b.a { color: #e8382f; } .env b.d { color: #1f9d55; }
+/* trò phân loại */
+.chip { display: inline-block; margin: 6px; padding: 8px 14px; border: 3px solid #7fa8f5; border-radius: 14px; background: #fff; cursor: pointer; }
+.chip.sel { border-color: #e8382f; background: #fff1d6; }
+.bin { display: inline-block; vertical-align: top; width: 440px; min-height: 160px; margin: 8px; border: 4px solid #1d4fb0; border-radius: 18px; padding: 10px; background: #eef5ff; cursor: pointer; }
+.bin .bt { font-weight: bold; font-size: 27px; text-align: center; color: #1d4fb0; margin-bottom: 6px; }
+.bin .chip { cursor: default; border-color: #1f9d55; background: #d9f5e3; font-size: 21px; }
+/* hộp thư tập */
+.mail { border: 4px solid #5a3fb0; border-radius: 18px; overflow: hidden; background: #fff; }
+.mail .top { background: #5a3fb0; color: #fff; padding: 8px 16px; font-weight: bold; }
+.mail .top .r { float: right; } .mail .top .r .btn { margin: -5px 0 -5px 0; }
+.mail .side { float: left; width: 190px; padding: 10px; }
+.mail .main { margin-left: 210px; padding: 10px 16px 16px 0; min-height: 300px; }
+.mail .clr { clear: both; }
+.task { background: #fff1d6; border: 3px solid #e08a00; border-radius: 14px; padding: 10px 14px; margin: 0 0 12px 0; }
+.mrow { border-bottom: 1px solid #d5dcea; padding: 8px 6px; cursor: pointer; }
+.mrow:hover { background: #f1f4fb; }
+.mrow.unread { font-weight: bold; }
+.file { display: inline-block; border: 2px solid #7f8db0; border-radius: 10px; padding: 6px 12px; margin: 4px; cursor: pointer; background: #f5f7fc; }
+.file.sel { border-color: #1f9d55; background: #d9f5e3; }
+.att { display: inline-block; background: #eef5ff; border: 2px solid #2f6fe0; border-radius: 10px; padding: 4px 10px; margin: 4px 0; }
+/* thư lạ */
+.em { border: 3px solid #b9c4dc; border-radius: 14px; padding: 10px 14px; margin: 10px 0; background: #fff; }
+.em.g { border-color: #1f9d55; background: #f0fbf4; } .em.r { border-color: #e8382f; background: #fff3f2; }
+.em .from { color: #3a4668; font-size: 21px; }
+table.kq { border-collapse: collapse; width: 100%; font-size: 21px; }
+table.kq td, table.kq th { border: 1px solid #9aa6c4; padding: 5px 7px; vertical-align: top; }
+table.kq th { background: #e6edfa; }
+.prog { height: 18px; background: #dfe6f3; border-radius: 9px; overflow: hidden; margin: 6px 0 12px 0; }
+.prog div { height: 18px; background: #1f9d55; }
+
+.inst { background: #ffd84d; color: #16213e; }
+.bar .short { display: none; }
+
+.cd { font-size: 26px; color: #fff; background: #2f6fe0; border-radius: 12px; padding: 6px 14px; margin: 22px 0 6px 0; }
+.st.bt { width: 262px; padding: 10px; margin: 8px; } .st.bt .nm { font-size: 23px; min-height: 58px; } .st.bt .num { width: 46px; height: 46px; line-height: 46px; font-size: 26px; }
+.prog.small { height: 12px; margin: 6px 0; } .prog.small div { height: 12px; }
+.kc.wide { width: 920px; } .kc ul, .kc ol { margin: 6px 0; padding-left: 28px; } .kc p { margin: 6px 0; }
+table.tb { border-collapse: collapse; margin: 6px 0; } table.tb td, table.tb th { border: 1px solid #9aa6c4; padding: 4px 10px; } table.tb th { background: #e6edfa; }
+svg.sv { max-width: 100%; height: auto; }
+.bin.b2 { width: 440px; } .bin.b3 { width: 290px; } .bin.b4 { width: 215px; }
+.opt.pick { border-color: #e08a00; background: #fff1d6; }
+@media (max-width: 720px) {
+  .kc.wide { width: auto; }
+  .st.bt { width: auto; display: block; margin: 8px 0; } .st.bt .nm { min-height: 0; font-size: 22px; } .cd { font-size: 22px; }
+  .bin.b2, .bin.b3, .bin.b4 { width: auto; }
+  body { font-size: 21px; }
+  .bar { height: 50px; } .bar .in { line-height: 50px; padding: 0 8px; }
+  .bar .t { font-size: 20px; } .bar .full { display: none; } .bar .short { display: inline; } .bar .r { white-space: nowrap; } .pill { line-height: 32px; padding: 0 8px; margin-left: 3px; font-size: 17px; }
+  .wrap { padding: 64px 8px 30px 8px; }
+  .card { padding: 12px 14px; border-width: 3px; }
+  h1 { font-size: 32px; } h2 { font-size: 27px; }
+  .st, .kc, .bin { width: auto; display: block; margin: 10px 0; }
+  .kc { min-height: 0; } .kc .hint { margin-top: 8px; }
+  label.f { display: block; width: auto; }
+  input.txt { width: 92% !important; }
+  .mail .side { float: none; width: auto; padding: 8px; }
+  .mail .main { margin-left: 0; padding: 8px; min-height: 0; }
+  .btn { font-size: 21px; padding: 8px 16px; }
+  table.oc td { width: 24px !important; height: 26px !important; font-size: 17px; padding: 0 !important; }
+}
+@media print { .bar, .noprint { display: none !important; } .wrap { padding-top: 0; } body { background: #fff; } }
+</style>
+
+</head>
+<body>
+<div class="bar"><div class="in"><span class="t" id="barT"></span><span class="r"><span class="pill inst" id="inst" style="display:none" onclick="A.install()">📲 Cài app</span><span id="barR"></span></span></div></div>
+<div class="wrap" id="app"></div>
+<script type="text/javascript">
+var DATA = {"chude": [["Chủ đề 1. Máy tính và cộng đồng", [1, 2, 3]], ["Chủ đề 2. Mạng máy tính và Internet", [4, 5]], ["Chủ đề 3. Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin", [6, 7, 8]], ["Chủ đề 4. Đạo đức, pháp luật và văn hoá trong môi trường số", [9]], ["Chủ đề 5. Ứng dụng tin học", [10, 11, 12, 13, 14]], ["Chủ đề 6. Giải quyết vấn đề với sự trợ giúp của máy tính", [15, 16, 17]]], "lessons": {"1": {"n": 1, "title": "Bài 1. Thông tin và dữ liệu", "goals": ["Phân biệt thông tin và dữ liệu.", "Biết vật mang tin là gì.", "Hiểu vì sao thông tin quan trọng."], "kd": {"type": "open", "title": "Mở đầu: Đèn đỏ, đèn xanh", "q": "Nhờ đâu em biết lúc nào được qua đường?", "a": ["Nhìn đèn giao thông.", "Đèn xanh và xe dừng lại: em biết được đi."]}, "cards": [["Bạn Minh qua đường", "<ul><li><b>Dữ liệu:</b> Đèn xanh, xe dừng lại</li><li><b>Thông tin:</b> Biết được qua đường an toàn</li><li><b>Vật mang tin:</b> Đèn giao thông</li></ul>"], ["Ghi nhớ khái niệm", "<p><b>Thông tin</b> là những gì đem lại hiểu biết cho con người về thế giới xung quanh và về chính bản thân mình.</p><ul><li><b>Dữ liệu</b>: thông tin được ghi lên vật mang tin; là con số, văn bản, hình ảnh, âm thanh.</li><li><b>Vật mang tin</b>: phương tiện lưu trữ, truyền tải thông tin.</li></ul>"], ["Em bé 5 tuổi xem bản tin thời tiết…", "<p>Bé chưa đọc được chữ, nên dữ liệu không đem lại thông tin cho bé. Thông tin phụ thuộc vào người tiếp nhận.</p>"], ["Thông tin quan trọng như thế nào?", "<ul><li>Đem lại hiểu biết: học lịch sử Điện Biên Phủ.</li><li>Giúp lựa chọn đúng: nghe dự báo mưa thì mang áo mưa.</li><li>Ở quê em: loa xã báo lịch tiêm phòng.</li></ul>"], ["Ghi nhớ", "<ul><li>Dữ liệu: những gì ta thấy, nghe.</li><li>Thông tin: điều ta hiểu, biết.</li><li>Vật mang tin: nơi chứa dữ liệu.</li></ul><p><b>Thấy là dữ liệu – Hiểu là thông tin.</b></p>"]], "checks": [], "games": [{"type": "sort", "title": "Nối cột A với cột B", "intro": "1) Thông tin  2) Dữ liệu  3) Vật mang tin", "bins": ["Dữ liệu", "Thông tin", "Vật mang tin"], "items": [["a) Các số, văn bản, hình ảnh, âm thanh", 0], ["b) Những gì đem lại hiểu biết cho con người", 1], ["c) Vật chứa dữ liệu", 2]]}, {"type": "sort", "title": "Trò chơi phân loại thẻ", "intro": "Thông tin, dữ liệu hay vật mang tin?", "bins": ["Vật mang tin", "Dữ liệu", "Thông tin"], "items": [["Tờ lịch treo tường", 0], ["Tiếng trống trường", 1], ["Biết đã đến giờ vào lớp", 2], ["Thẻ nhớ điện thoại", 0]]}], "ot": [["Thông tin là gì?", ["Những gì đem lại hiểu biết cho con người", "Các con số viết trên giấy", "Một quyển sách", "Một chiếc máy tính"], 0, "Đáp án đúng: Những gì đem lại hiểu biết cho con người.", "Dễ"], ["Vật nào sau đây là vật mang tin?", ["Cái ghế", "Tờ lịch treo tường", "Cái chổi", "Đôi dép"], 1, "Đáp án đúng: Tờ lịch treo tường.", "Dễ"], ["Dữ liệu được thể hiện dưới những dạng nào?", ["Chỉ chữ viết", "Chỉ hình ảnh", "Chỉ con số", "Số, văn bản, hình ảnh, âm thanh"], 3, "Đáp án đúng: Số, văn bản, hình ảnh, âm thanh.", "Dễ"], ["Tiếng trống trường vang lên. Tiếng trống đó là gì?", ["Thông tin", "Vật mang tin", "Dữ liệu", "Phần mềm"], 2, "Tiếng trống (âm thanh) là dữ liệu; biết đã đến giờ vào lớp là thông tin.", "Dễ"], ["Em thấy biển “Cấm đi ngược chiều” nên không đi vào. Điều em biết được là gì?", ["Dữ liệu", "Thông tin", "Vật mang tin", "Thiết bị"], 1, "Đáp án đúng: Thông tin.", "Vừa"], ["Câu nào sau đây đúng?", ["Thông tin và dữ liệu là một", "Vật mang tin luôn là máy tính", "Thông tin ghi lên vật mang tin trở thành dữ liệu", "Thông tin không giúp ta lựa chọn"], 2, "Đáp án đúng: Thông tin ghi lên vật mang tin trở thành dữ liệu.", "Vừa"], ["Bản tin thời tiết giúp bác nông dân việc gì?", ["Biết lịch học của con", "Sửa máy cày", "Đọc truyện", "Chọn ngày gieo trồng phù hợp"], 3, "Đáp án đúng: Chọn ngày gieo trồng phù hợp.", "Vừa"], ["Thẻ nhớ điện thoại là gì?", ["Vật mang tin", "Thông tin", "Dữ liệu", "Hoạt động xử lí"], 0, "Đáp án đúng: Vật mang tin.", "Vừa"], ["Em bé 3 tuổi nhìn tờ báo nhưng không hiểu gì. Vì sao?", ["Tờ báo không có dữ liệu", "Dữ liệu chỉ thành thông tin khi người đọc hiểu", "Tờ báo không phải vật mang tin", "Thông tin không cần dữ liệu"], 1, "Thông tin phụ thuộc vào người tiếp nhận.", "Thử thách"], ["Thấy mây đen kéo đến, mẹ mang quần áo vào nhà. Câu nào đúng?", ["Quần áo là vật mang tin", "Mẹ không dùng thông tin", "Mây đen là thông tin", "Mây đen là dữ liệu, biết sắp mưa là thông tin"], 3, "Đáp án đúng: Mây đen là dữ liệu, biết sắp mưa là thông tin.", "Thử thách"]], "vd": {"type": "write", "title": "Vận dụng", "prompts": ["Kể một lần em dùng thông tin để quyết định một việc.", "Ví dụ: nghe tin bão, giúp bố mẹ chằng nhà.", "Chỉ ra dữ liệu, thông tin, vật mang tin."], "hint": []}}, "2": {"n": 2, "title": "Bài 2. Xử lí thông tin", "goals": ["Nêu được 4 bước xử lí thông tin.", "Biết máy tính xử lí thông tin hiệu quả."], "kd": {"type": "open", "title": "Trò chơi: Truyền tin", "q": "<ul><li>Bạn đầu dãy đọc thầm câu tin.</li><li>Thì thầm truyền đến bạn cuối dãy.</li><li>Bạn cuối viết lên bảng. Đội nào đúng nhất?</li></ul>", "a": []}, "cards": [["Quá trình xử lí thông tin", "<ol><li>Thu nhận</li><li>Xử lí</li><li>Lưu trữ</li><li>Truyền</li></ol><p>💡 Xử lí: biến đổi thông tin để tạo ra <b>thông tin mới, có ích</b>.</p>"], ["Máy tính xử lí thông tin", "<table class=\"tb\">\n<tr><th>Bước</th><th>Thành phần máy tính</th></tr>\n<tr><td>Thu nhận</td><td>Thiết bị vào: bàn phím, chuột</td></tr>\n<tr><td>Xử lí</td><td>Bộ xử lí (trong thân máy)</td></tr>\n<tr><td>Lưu trữ</td><td>Bộ nhớ</td></tr>\n<tr><td>Truyền, hiển thị</td><td>Thiết bị ra: màn hình, máy in, loa</td></tr>\n</table>", "wide"], ["Máy tính là công cụ hiệu quả", "<ul><li>Xử lí nhanh, chính xác.</li><li>Làm việc liên tục, không mệt mỏi.</li><li>Lưu trữ được rất nhiều dữ liệu.</li></ul>"], ["Ghi nhớ", "<ul><li>Xử lí thông tin gồm 4 bước: thu nhận, xử lí, lưu trữ, truyền.</li><li>Máy tính xử lí thông tin nhanh, chính xác, hiệu quả.</li></ul><p><b>Nhận – Xử – Lưu – Truyền.</b></p>"]], "checks": [{"type": "mcq", "q": "Lan xem dự báo thời tiết rồi quyết định mang áo mưa. Việc “quyết định mang áo mưa” là bước nào?", "o": ["Thu nhận", "Xử lí", "Lưu trữ", "Truyền"], "a": [1], "fb": ""}, {"type": "mcq", "q": "(SGK) Máy tính gồm mấy thành phần để có thể thực hiện được các hoạt động xử lí thông tin?", "o": ["3", "4", "5", "6"], "a": [1], "fb": "Bốn thành phần: thiết bị vào, bộ nhớ, bộ xử lí, thiết bị ra."}, {"type": "mcq", "q": "(SGK) Chức năng của bộ nhớ máy tính là gì?", "o": ["Thu nhận thông tin", "Hiển thị thông tin", "Lưu trữ thông tin", "Xử lí thông tin"], "a": [2], "fb": "Bộ nhớ dùng để lưu trữ thông tin."}], "games": [{"type": "sort", "title": "Nối thiết bị với bước xử lí", "intro": "Nháy chọn một thẻ, rồi nháy vào giỏ đúng.", "bins": ["Thu nhận", "Xử lí", "Lưu trữ", "Truyền, hiển thị"], "items": [["Bàn phím, chuột", 0], ["Bộ xử lí", 1], ["Bộ nhớ", 2], ["Màn hình, máy in", 3]]}, {"type": "sort", "title": "Thuộc hoạt động nào? (SGK)", "intro": "Mỗi việc thuộc hoạt động nào trong quá trình xử lí thông tin?", "bins": ["Thu nhận", "Xử lí", "Lưu trữ", "Truyền"], "items": [["Em nghe chương trình ca nhạc trên Đài tiếng nói Việt Nam", 0], ["Bố em xem chương trình thời sự trên ti vi", 0], ["Em chép bài trên bảng vào vở", 2], ["Em thực hiện một phép tính nhẩm", 1], ["Quan sát đường đi của một chiếc tàu biển", 0], ["Ghi chép các sự kiện của một chuyến tham quan", 2], ["Chuyển thể một bài văn xuôi thành văn vần", 1], ["Thuyết trình chủ đề tình bạn trước lớp", 3]]}], "ot": [["Xử lí thông tin gồm mấy hoạt động cơ bản?", ["2", "3", "4", "5"], 2, "Thu nhận, xử lí, lưu trữ, truyền.", "Dễ"], ["Bàn phím, chuột thuộc nhóm thiết bị nào?", ["Thiết bị vào", "Thiết bị ra", "Bộ nhớ", "Bộ xử lí"], 0, "Đáp án đúng: Thiết bị vào.", "Dễ"], ["Màn hình, máy in, loa là thiết bị gì?", ["Thiết bị vào", "Thiết bị ra", "Bộ xử lí", "Bộ nhớ"], 1, "Đáp án đúng: Thiết bị ra.", "Dễ"], ["“Ghi bài vào vở” là hoạt động nào?", ["Thu nhận", "Xử lí", "Truyền", "Lưu trữ"], 3, "Đáp án đúng: Lưu trữ.", "Dễ"], ["Em nghe cô giảng bài là hoạt động nào?", ["Thu nhận", "Xử lí", "Lưu trữ", "Truyền"], 0, "Đáp án đúng: Thu nhận.", "Vừa"], ["Bộ phận nào của máy tính thực hiện việc xử lí?", ["Bàn phím", "Màn hình", "Bộ xử lí", "Loa"], 2, "Đáp án đúng: Bộ xử lí.", "Vừa"], ["Ưu điểm của máy tính khi xử lí thông tin là gì?", ["Không cần điện", "Tính toán nhanh, chính xác", "Không bao giờ hỏng", "Tự quyết định thay người"], 1, "Đáp án đúng: Tính toán nhanh, chính xác.", "Vừa"], ["Em gọi điện kể cho bà nghe kết quả học tập. Đó là hoạt động nào?", ["Thu nhận", "Xử lí", "Lưu trữ", "Truyền"], 3, "Đáp án đúng: Truyền.", "Vừa"], ["Cô thu bài, chấm điểm, ghi vào sổ, đọc điểm. Việc “chấm điểm” là gì?", ["Thu nhận", "Xử lí", "Lưu trữ", "Truyền"], 1, "Đáp án đúng: Xử lí.", "Thử thách"], ["Ở siêu thị, máy quét mã vạch trên món hàng. Máy quét là gì?", ["Bộ nhớ", "Thiết bị ra", "Thiết bị vào", "Bộ xử lí"], 2, "Máy quét đưa dữ liệu vào máy tính, nên là thiết bị vào.", "Thử thách"]], "vd": {"type": "write", "title": "Vận dụng", "prompts": ["Kể một việc ở nhà hoặc ở xã có dùng máy tính, điện thoại.", "Ví dụ: bố mẹ chuyển tiền bằng điện thoại.", "Chỉ ra 4 bước xử lí thông tin."], "hint": []}}, "3": {"n": 3, "title": "Bài 3. Thông tin trong máy tính", "goals": ["Biết máy tính dùng 0 và 1 để biểu diễn thông tin.", "Biết bit, byte và các đơn vị đo dung lượng.", "Quy đổi gần đúng giữa các đơn vị."], "kd": {"type": "open", "title": "Mở đầu: Đèn bật, đèn tắt", "q": "Với một bóng đèn, em báo được mấy tin? Với hai bóng đèn thì sao?", "a": ["Một bóng: 2 tin (bật, tắt).", "Hai bóng: 4 tin (tắt-tắt, tắt-bật, bật-tắt, bật-bật).", "Máy tính dùng hai trạng thái, kí hiệu là <b>0</b> và <b>1</b>."]}, "cards": [["Dãy bit", "<p>Máy tính biểu diễn mọi thông tin bằng dãy kí hiệu <b>0</b> và <b>1</b>, gọi là <b>dãy bit</b>.</p><ul><li>Mỗi kí hiệu 0 hoặc 1 là một <b>bit</b>.</li><li>Bit là đơn vị nhỏ nhất trong lưu trữ thông tin.</li></ul>"], ["Mọi thông tin đều thành dãy bit", "<ul><li><b>Văn bản:</b> Mỗi chữ cái là một dãy bit</li><li><b>Hình ảnh:</b> Ô đen là 1, ô trắng là 0</li><li><b>Âm thanh:</b> Chuyển thành số, rồi thành bit</li></ul>"], ["Trò chơi: Mã bí mật", "<table class=\"tb\">\n<tr><th>Chữ cái</th><th>Dãy bit</th></tr>\n<tr><td>A</td><td>01000001</td></tr>\n<tr><td>C</td><td>01000011</td></tr>\n<tr><td>E</td><td>01000101</td></tr>\n<tr><td>F</td><td>01000110</td></tr>\n</table>", "wide"], ["Suy nghĩ", "<p><b>Vì sao máy tính chỉ cần hai kí hiệu 0 và 1?</b></p><p><i>Trả lời:</i></p><ul><li>Mạch điện có hai trạng thái: có điện, không có điện.</li><li>Dễ chế tạo, ít nhầm lẫn.</li></ul>"], ["Tiết 2 – Đơn vị đo dung lượng", "<table class=\"tb\">\n<tr><th>Đơn vị</th><th>Bằng</th><th>Xấp xỉ</th></tr>\n<tr><td>1 byte (B)</td><td>8 bit</td><td></td></tr>\n<tr><td>1 KB</td><td>1024 B</td><td>1 nghìn byte</td></tr>\n<tr><td>1 MB</td><td>1024 KB</td><td>1 triệu byte</td></tr>\n<tr><td>1 GB</td><td>1024 MB</td><td>1 tỉ byte</td></tr>\n<tr><td>1 TB</td><td>1024 GB</td><td>1 nghìn tỉ byte</td></tr>\n</table>", "wide"], ["Thiết bị nhớ thông dụng", "<ul><li><b>Đĩa CD:</b> Khoảng 700 MB</li><li><b>USB, thẻ nhớ:</b> Vài GB đến vài trăm GB</li><li><b>Đĩa cứng:</b> Hàng trăm GB đến vài TB</li></ul>"], ["Có nên nhờ AI tính hộ?", "<p><b>Nam nhờ AI làm hộ toàn bộ bài quy đổi đơn vị rồi chép vào vở. Có nên không?</b></p><p><i>Trả lời:</i></p><ul><li>Không nên: em sẽ lười suy nghĩ, không hiểu bài.</li><li>Hãy tự làm trước, chỉ dùng AI để kiểm tra lại.</li></ul>"], ["Ghi nhớ", "<ul><li>Máy tính dùng dãy bit (0 và 1) để biểu diễn thông tin.</li><li>Bit là đơn vị nhỏ nhất; 1 byte = 8 bit.</li><li>KB, MB, GB, TB: mỗi bậc gấp 1024 lần.</li></ul><p><b>Tám bit một byte – mỗi bậc nghìn lần.</b></p>"]], "checks": [{"type": "mcq", "q": "(SGK) Dãy bit là gì?", "o": ["Là dãy những kí hiệu 0 và 1", "Là âm thanh phát ra từ máy tính", "Là một dãy chỉ gồm chữ số 2", "Là dãy những chữ số từ 0 đến 9"], "a": [0], "fb": "Dãy bit là dãy những kí hiệu 0 và 1."}, {"type": "mcq", "q": "(SGK) Máy tính sử dụng dãy bit để làm gì?", "o": ["Biểu diễn các số", "Biểu diễn văn bản", "Biểu diễn hình ảnh, âm thanh", "Biểu diễn số, văn bản, hình ảnh, âm thanh"], "a": [3], "fb": "Mọi thông tin: số, văn bản, hình ảnh, âm thanh đều được biểu diễn bằng dãy bit."}, {"type": "mcq", "q": "(SGK) Một GB xấp xỉ bao nhiêu byte?", "o": ["Một nghìn byte", "Một triệu byte", "Một tỉ byte", "Một nghìn tỉ byte"], "a": [2], "fb": "1 GB xấp xỉ 1 tỉ byte."}], "games": [{"type": "input", "title": "Đổi đơn vị dung lượng", "intro": "Gõ kết quả (chỉ gõ số). Coi 1 KB = 1024 byte, 1 MB = 1024 KB, 1 GB = 1024 MB.", "items": [["1 byte = ? bit", ["8"]], ["2 GB = ? MB", ["2048"]], ["3 KB = ? byte", ["3072"]], ["Thẻ nhớ 4 GB chứa được bao nhiêu ảnh, mỗi ảnh 2 MB?", ["2048"]], ["Một chữ cái cần 1 byte. Chữ “BA” (2 chữ cái) cần bao nhiêu bit?", ["16"]], ["(SGK) Mỗi bức ảnh khoảng 12 MB. Thẻ nhớ 16 GB chứa được bao nhiêu bức ảnh như vậy? (lấy phần nguyên)", ["1365"]]]}], "ot": [["Máy tính dùng các kí hiệu nào để biểu diễn thông tin?", ["0 và 1", "Từ 0 đến 9", "Chữ A và B", "Dấu + và –"], 0, "Đáp án đúng: 0 và 1.", "Dễ"], ["1 byte bằng bao nhiêu bit?", ["2 bit", "8 bit", "10 bit", "1024 bit"], 1, "Đáp án đúng: 8 bit.", "Dễ"], ["Đơn vị nhỏ nhất trong lưu trữ thông tin là gì?", ["byte", "KB", "bit", "GB"], 2, "Đáp án đúng: bit.", "Dễ"], ["1 KB xấp xỉ bằng bao nhiêu byte?", ["1 tỉ byte", "1 triệu byte", "1 trăm byte", "1 nghìn byte"], 3, "Đáp án đúng: 1 nghìn byte.", "Dễ"], ["Coi 1 GB = ? MB", ["1000 MB", "100 MB", "1024 MB", "8 MB"], 2, "Đáp án đúng: 1024 MB.", "Vừa"], ["Dãy nào xếp đơn vị từ nhỏ đến lớn?", ["KB, MB, GB, TB", "GB, MB, KB, TB", "MB, KB, TB, GB", "TB, GB, MB, KB"], 0, "Đáp án đúng: KB, MB, GB, TB.", "Vừa"], ["Một đĩa CD chứa được khoảng bao nhiêu?", ["7 KB", "Khoảng 700 MB", "70 TB", "7 byte"], 1, "Đáp án đúng: Khoảng 700 MB.", "Vừa"], ["Vì sao máy tính chỉ dùng hai kí hiệu 0 và 1?", ["Vì dễ viết", "Vì con người thích", "Vì máy chỉ đếm được 1", "Vì mạch điện có hai trạng thái"], 3, "Đáp án đúng: Vì mạch điện có hai trạng thái.", "Vừa"], ["Thẻ nhớ 2 GB chứa được bao nhiêu ảnh, mỗi ảnh 4 MB?", ["256", "512", "500", "1024"], 1, "2 GB = 2048 MB; 2048 : 4 = 512.", "Thử thách"], ["Mỗi kí tự cần 1 byte. “TIN HOC” (7 kí tự, kể cả dấu cách) cần bao nhiêu bit?", ["7", "14", "56", "64"], 2, "7 × 8 = 56 bit.", "Thử thách"]], "vd": {"type": "write", "title": "Vận dụng: Chọn USB nào?", "prompts": ["Lưu 500 ảnh, mỗi ảnh 3 MB. Chọn USB 1 GB hay 2 GB?"], "hint": ["500 × 3 = 1500 MB, xấp xỉ 1,5 GB.", "Chọn USB 2 GB."]}}, "4": {"n": 4, "title": "Bài 4. Mạng máy tính", "goals": ["Biết mạng máy tính và lợi ích.", "Kể tên các thành phần, thiết bị mạng.", "Biết khi nào mạng không dây tiện hơn."], "kd": {"type": "open", "title": "Mở đầu: Mạng lưới quanh em", "q": "Đường làng nối các nhà thành mạng đường. Em còn biết mạng nào khác? Nếu một đoạn đường sạt lở thì sao?", "a": ["Lưới điện, ống nước, mạng điện thoại.", "Sạt lở: giao thông bị tắc. Mạng cần <b>kết nối</b> thông suốt."]}, "cards": [["Trò chơi: Mạng người", "<ul><li>5 bạn cầm chung một cuộn len (dây kết nối).</li><li>Bạn A gửi mẩu giấy theo dây đến bạn C.</li><li>Chỉ một bạn có máy in, các bạn khác nhờ in qua dây.</li></ul>"], ["Mạng máy tính", "<p>Hai hay nhiều máy tính và các thiết bị được <b>kết nối</b> để truyền thông tin cho nhau tạo thành mạng máy tính.</p><ul><li>Lợi ích: liên lạc, trao đổi thông tin.</li><li>Chia sẻ dữ liệu, dùng chung thiết bị như máy in.</li></ul>"], ["Thành phần của mạng máy tính", "<ul><li><b>Thiết bị đầu cuối:</b> Máy tính, máy in, điện thoại</li><li><b>Thiết bị kết nối:</b> Cáp mạng, Switch, Router, Access Point</li><li><b>Phần mềm mạng:</b> Giúp các máy trao đổi dữ liệu</li></ul>"], ["Có dây và không dây", "<p><b>Có dây:</b></p><ul><li>Dùng cáp mạng</li><li>Ổn định</li><li>Phải kéo dây</li></ul><p><b>Không dây (Wi-Fi):</b></p><ul><li>Không cần dây</li><li>Dùng khi di chuyển</li><li>Dùng cho điện thoại</li></ul>"], ["Suy nghĩ", "<p><b>Khi nào mạng không dây tiện dụng hơn mạng có dây?</b></p><p><i>Trả lời:</i></p><ul><li>Khi di chuyển: dùng điện thoại, máy tính bảng ở bất kì phòng nào.</li><li>Ở nơi khó kéo dây.</li></ul>"], ["Ghi nhớ", "<ul><li>Mạng máy tính: các máy, thiết bị kết nối để trao đổi thông tin.</li><li>Thành phần: thiết bị đầu cuối, thiết bị kết nối, phần mềm mạng.</li><li>Không dây tiện khi di chuyển.</li></ul><p><b>Kết nối để chia sẻ.</b></p>"]], "checks": [{"type": "mcq", "q": "(SGK) Máy tính kết nối với nhau để làm gì? Chọn các phương án đúng.", "o": ["Chia sẻ các thiết bị", "Tiết kiệm điện", "Trao đổi dữ liệu", "Thuận lợi cho việc sửa chữa"], "a": [0, 2], "fb": "Mạng máy tính giúp trao đổi dữ liệu và dùng chung thiết bị."}], "games": [{"type": "sort", "title": "Đầu cuối hay kết nối?", "intro": "Nháy chọn một thẻ, rồi nháy vào giỏ đúng.", "bins": ["Đầu cuối", "Kết nối"], "items": [["Máy in", 0], ["Switch", 1], ["Điện thoại thông minh", 0], ["Cáp mạng", 1], ["Bộ phát Wi-Fi", 1]]}, {"type": "sort", "title": "Phân loại: Có dây và không dây", "intro": "Mỗi đặc điểm thuộc loại nào?", "bins": ["Có dây", "Không dây (Wi-Fi)"], "items": [["Dùng cáp mạng", 0], ["Ổn định", 0], ["Phải kéo dây", 0], ["Không cần dây", 1], ["Dùng khi di chuyển", 1], ["Dùng cho điện thoại", 1]]}], "ot": [["Mạng máy tính là gì?", ["Các máy, thiết bị kết nối để trao đổi thông tin", "Một máy tính rất mạnh", "Một phần mềm soạn thảo", "Một chiếc máy in"], 0, "Đáp án đúng: Các máy, thiết bị kết nối để trao đổi thông tin.", "Dễ"], ["Thiết bị nào là thiết bị kết nối?", ["Máy in", "Switch", "Điện thoại", "Máy tính"], 1, "Đáp án đúng: Switch.", "Dễ"], ["Thiết bị nào là thiết bị đầu cuối?", ["Cáp mạng", "Router", "Máy tính", "Access Point"], 2, "Đáp án đúng: Máy tính.", "Dễ"], ["Mạng không dây thường dùng gì để kết nối?", ["Cáp đồng", "Dây điện", "Ống nước", "Sóng Wi-Fi"], 3, "Đáp án đúng: Sóng Wi-Fi.", "Dễ"], ["Lợi ích của mạng máy tính là gì?", ["Dùng chung máy in, chia sẻ dữ liệu", "Máy chạy không cần điện", "Không cần bàn phím", "Máy không bị virus"], 0, "Đáp án đúng: Dùng chung máy in, chia sẻ dữ liệu.", "Vừa"], ["Thành phần chủ yếu của mạng máy tính gồm những gì?", ["Chỉ có máy tính", "Chỉ có dây cáp", "Đầu cuối, kết nối, phần mềm mạng", "Bàn, ghế, máy in"], 2, "Đáp án đúng: Đầu cuối, kết nối, phần mềm mạng.", "Vừa"], ["Khi nào nên dùng mạng không dây?", ["Khi máy để cố định một chỗ", "Khi cần di chuyển với điện thoại", "Khi không có thiết bị", "Khi muốn kéo thêm dây"], 1, "Đáp án đúng: Khi cần di chuyển với điện thoại.", "Vừa"], ["20 máy trong phòng dùng chung 1 máy in là nhờ gì?", ["Mua 20 máy in", "Chép tệp ra USB", "Viết tay", "Mạng máy tính"], 3, "Đáp án đúng: Mạng máy tính.", "Vừa"], ["Nhà An có điện thoại, máy tính xách tay, bộ phát Wi-Fi. Thiết bị kết nối là gì?", ["Điện thoại", "Máy tính xách tay", "Bộ phát Wi-Fi", "Cả ba thiết bị"], 2, "Đáp án đúng: Bộ phát Wi-Fi.", "Thử thách"], ["Câu nào đúng về mạng có dây?", ["Dễ mang đi khắp nơi", "Thường ổn định nhưng phải kéo dây", "Không cần thiết bị kết nối", "Chỉ dùng cho điện thoại"], 1, "Đáp án đúng: Thường ổn định nhưng phải kéo dây.", "Thử thách"]], "vd": {"type": "write", "title": "Vận dụng: Mạng máy tính nhà bạn An (SGK)", "prompts": ["Nhà bạn An có điện thoại di động của bố, của mẹ và một máy tính xách tay đang cùng truy cập mạng Internet qua bộ phát Wi-Fi.", "Theo em, các thiết bị đó có đang được kết nối thành một mạng máy tính không? Nếu có, hãy chỉ ra các thiết bị đầu cuối và thiết bị kết nối.", "Nhà em có những thiết bị nào kết nối mạng?"], "hint": ["Có, đó là một mạng máy tính.", "Thiết bị đầu cuối: điện thoại của bố, của mẹ, máy tính xách tay.", "Thiết bị kết nối: bộ phát Wi-Fi (bộ định tuyến không dây)."]}}, "5": {"n": 5, "title": "Bài 5. Internet", "goals": ["Biết Internet là mạng lớn nhất toàn cầu.", "Nêu được đặc điểm và lợi ích của Internet."], "kd": {"type": "open", "title": "Mở đầu: Một ngày không có Internet", "q": "Gia đình em dùng Internet để làm gì? Nếu một ngày không có Internet thì sao?", "a": ["Xem tin tức, gọi video, học trực tuyến.", "Chuyển tiền, xem giá nông sản…", "Không có Internet: nhiều việc bị chậm, khó khăn."]}, "cards": [["Internet là gì?", "<ul><li><b>Internet</b> là mạng liên kết các mạng máy tính trên khắp thế giới.</li><li>Máy tính có thể được kết nối với Internet thông qua một nhà cung cấp dịch vụ Internet (ví dụ VNPT, Viettel, FPT…).</li><li>Người sử dụng truy cập Internet để tìm kiếm, chia sẻ, lưu trữ và trao đổi thông tin.</li><li>Có nhiều dịch vụ thông tin khác nhau trên Internet: WWW, tìm kiếm, thư điện tử,…</li></ul>"], ["Bốn đặc điểm chính", "<ul><li><b>Toàn cầu:</b> Khắp thế giới</li><li><b>Tương tác:</b> Nhận, gửi tức thời</li><li><b>Dễ tiếp cận:</b> Mọi lúc, mọi nơi</li><li><b>Không chủ sở hữu:</b> Không của riêng ai</li></ul>"], ["Internet giúp em…", "<ul><li>Tìm kiếm thông tin, học tập.</li><li>Liên lạc, trao đổi với mọi người.</li><li>Giải trí, mua bán, làm việc trực tuyến.</li></ul>"], ["Internet có cả thông tin sai", "<p>Hãy dùng Internet đúng mục đích, có thời gian hợp lí và kiểm tra lại thông tin.</p>"], ["Ghi nhớ", "<ul><li>Internet là mạng máy tính lớn nhất toàn cầu.</li><li>Đặc điểm: toàn cầu, tương tác, dễ tiếp cận, không chủ sở hữu.</li><li>Dùng Internet có ích, có trách nhiệm.</li></ul><p><b>Toàn cầu – Tương tác – Dễ tiếp cận – Không chủ.</b></p>"]], "checks": [{"type": "mcq", "q": "(SGK) Internet có những đặc điểm chính nào dưới đây? Chọn các phương án đúng.", "o": ["Tính toàn cầu", "Tính tương tác", "Tính lưu trữ", "Tính dễ tiếp cận", "Tính đa dạng", "Tính không chủ sở hữu"], "a": [0, 1, 3, 5], "fb": "Đặc điểm chính: toàn cầu, tương tác, dễ tiếp cận, không chủ sở hữu."}], "games": [{"type": "sort", "title": "Đó là đặc điểm nào?", "intro": "Nháy chọn một thẻ, rồi nháy vào giỏ đúng.", "bins": ["Tương tác", "Toàn cầu", "Không chủ sở hữu", "Dễ tiếp cận"], "items": [["Em nhắn hỏi bài, bạn trả lời ngay", 0], ["Bạn ở Mỹ và em cùng xem một trang web", 1], ["Không ai là chủ của Internet", 2], ["Ở đâu có mạng cũng tìm được thông tin", 3]]}], "ot": [["Internet là gì?", ["Mạng máy tính lớn nhất toàn cầu", "Mạng của một trường học", "Một phần mềm", "Một máy tính"], 0, "Đáp án đúng: Mạng máy tính lớn nhất toàn cầu.", "Dễ"], ["Đâu KHÔNG phải đặc điểm của Internet?", ["Tính toàn cầu", "Tính tương tác", "Thuộc sở hữu một người", "Tính dễ tiếp cận"], 2, "Đáp án đúng: Thuộc sở hữu một người.", "Dễ"], ["Gia đình em kết nối Internet nhờ đâu?", ["Đài truyền hình", "Nhà cung cấp dịch vụ Internet", "Nhà máy điện", "Trường học"], 1, "Ví dụ: VNPT, Viettel, FPT.", "Dễ"], ["Internet có lợi ích gì?", ["Làm máy chạy chậm", "Gây mất điện", "Thay thế thầy cô", "Tìm kiếm thông tin, học tập"], 3, "Đáp án đúng: Tìm kiếm thông tin, học tập.", "Dễ"], ["Em nhắn hỏi bài, bạn trả lời ngay. Đó là đặc điểm nào?", ["Tính tương tác", "Tính toàn cầu", "Tính ẩn danh", "Tính lưu trữ"], 0, "Đáp án đúng: Tính tương tác.", "Vừa"], ["Ở đâu có mạng cũng tra cứu được. Đó là đặc điểm nào?", ["Tính toàn cầu", "Tính dễ tiếp cận", "Không chủ sở hữu", "Tính ẩn danh"], 1, "Đáp án đúng: Tính dễ tiếp cận.", "Vừa"], ["Không ai là chủ của Internet. Đó là đặc điểm nào?", ["Tính tương tác", "Tính dễ tiếp cận", "Tính không chủ sở hữu", "Tính lưu trữ"], 2, "Đáp án đúng: Tính không chủ sở hữu.", "Vừa"], ["Việc nào nên làm khi dùng Internet?", ["Chơi game cả đêm", "Tin mọi tin trên mạng", "Chia sẻ mật khẩu", "Dùng có mục đích, thời gian hợp lí"], 3, "Đáp án đúng: Dùng có mục đích, thời gian hợp lí.", "Vừa"], ["Bạn ở Nhật và em cùng xem một video. Đó là đặc điểm nào?", ["Tính ẩn danh", "Tính toàn cầu", "Tính lưu trữ", "Tính cập nhật"], 1, "Đáp án đúng: Tính toàn cầu.", "Thử thách"], ["Thấy tin “Ngày mai nghỉ học” trên mạng, em nên làm gì?", ["Tin ngay và nghỉ học", "Chia sẻ cho cả lớp", "Hỏi thầy cô hoặc xem trang chính thức", "Bình luận chê tin sai"], 2, "Internet có cả thông tin sai, cần kiểm tra nguồn.", "Thử thách"]], "vd": {"type": "write", "title": "Vận dụng: AI trên Internet", "prompts": ["Em hãy kể một công cụ AI trên Internet mà gia đình em đã dùng, nó giúp được việc gì?", "AI dịch ngôn ngữ: Dịch câu sang tiếng Anh", "Dự báo thời tiết: Giúp bố mẹ làm nông", "Tìm kiếm: Giá lúa hôm nay"], "hint": []}}, "6": {"n": 6, "title": "Bài 6. Mạng thông tin toàn cầu", "goals": ["Biết trang web, website, WWW, trình duyệt.", "Truy cập và đọc được trang web.", "Khai thác thông tin trên trang web."], "kd": {"type": "open", "title": "Mở đầu: Thư viện khổng lồ", "q": "Trên Internet có hàng tỉ trang thông tin. Làm sao đi từ trang này sang trang khác?", "a": ["Nháy vào các <b>liên kết</b>.", "Giống như dùng mục lục để lật đến trang sách cần đọc."]}, "cards": [["Trang web và liên kết", "<p>Trang web là trang thông tin trên Internet, chứa văn bản, hình ảnh, âm thanh, video và các <b>liên kết</b>.</p><ul><li>Đưa chuột vào liên kết, con trỏ thành hình <b>bàn tay</b>.</li><li>Đi theo các liên kết gọi là <b>duyệt web</b>.</li></ul>"], ["Website giống một cuốn sách", "<table class=\"tb\">\n<tr><th>Trên Internet</th><th>Giống như</th></tr>\n<tr><td>Website</td><td>Một cuốn sách</td></tr>\n<tr><td>Trang web</td><td>Một trang sách</td></tr>\n<tr><td>Trang chủ</td><td>Bìa sách: trang mở ra đầu tiên</td></tr>\n<tr><td>Liên kết</td><td>Mục lục</td></tr>\n<tr><td>WWW</td><td>Cả thư viện khổng lồ</td></tr>\n</table>", "wide"], ["Ghi nhớ khái niệm", "<ul><li>Thông tin trên Internet được tạo nên từ nhiều <b>trang web</b> kết nối với nhau bởi các <b>liên kết</b>. Mỗi trang web có địa chỉ truy cập riêng.</li><li><b>Website</b> là một tập hợp các trang web liên quan được truy cập thông qua một địa chỉ. Địa chỉ của trang chủ là địa chỉ của website.</li><li><b>Trang chủ</b> là trang được mở ra đầu tiên khi truy cập website.</li><li><b>World Wide Web</b> (WWW) là mạng thông tin toàn cầu, liên kết các website trên Internet.</li></ul>"], ["Trình duyệt", "<p>Trình duyệt là phần mềm giúp người dùng truy cập các trang web trên Internet.</p><ul><li>Ví dụ: Google Chrome, Cốc Cốc, Microsoft Edge, Firefox, Safari.</li><li>Nhập địa chỉ vào thanh địa chỉ, nhấn Enter.</li></ul>"], ["Tiết 2 – Thực hành", "<ol><li>Mở trình duyệt</li><li>Nhập vi.wikipedia.org</li><li>Gõ “Võ Thị Sáu”, Enter</li><li>Đọc, ghi 2 thông tin</li></ol><p>💡 Ghi kết quả vào <b>Phiếu thực hành</b>.</p>"], ["Khai thác trang web thông dụng", "<ul><li><b>Tra từ điển:</b> Nghĩa của từ computer</li><li><b>Thời tiết:</b> nchmf.gov.vn</li><li><b>Thời sự:</b> Báo điện tử</li></ul>"], ["Ghi nhớ", "<ul><li>Trang web có liên kết đến trang khác.</li><li>Website gồm nhiều trang web; trang chủ mở ra đầu tiên.</li><li>Trình duyệt giúp truy cập trang web.</li></ul><p><b>Mở trình duyệt – gõ địa chỉ – nhấn Enter.</b></p>"]], "checks": [{"type": "mcq", "q": "Phần mềm nào sau đây là trình duyệt web?", "o": ["Microsoft Word", "Google Chrome", "Paint", "Microsoft Excel"], "a": [1], "fb": ""}, {"type": "mcq", "q": "(SGK) Trang siêu văn bản là:", "o": ["Trang văn bản thông thường không chứa liên kết", "Trang văn bản đặc biệt tích hợp nhiều dạng dữ liệu khác nhau và chứa các liên kết", "Trang văn bản đặc biệt tích hợp nhiều dạng dữ liệu khác nhau không chứa liên kết"], "a": [1], "fb": "Trang siêu văn bản tích hợp văn bản, hình ảnh, âm thanh, video… và các liên kết."}], "games": [{"type": "order", "title": "Xếp thứ tự: Tìm thông tin trên Wikipedia", "intro": "Nháy lần lượt các bước theo đúng thứ tự.", "steps": ["Mở trình duyệt", "Nhập vi.wikipedia.org", "Gõ “Võ Thị Sáu”, Enter", "Đọc, ghi 2 thông tin"]}], "ot": [["Phần mềm dùng để truy cập trang web gọi là gì?", ["Trình duyệt web", "Phần mềm soạn thảo", "Phần mềm vẽ", "Phần mềm bảng tính"], 0, "Đáp án đúng: Trình duyệt web.", "Dễ"], ["Phần mềm nào là trình duyệt web?", ["Microsoft Word", "Google Chrome", "Paint", "Microsoft Excel"], 1, "Đáp án đúng: Google Chrome.", "Dễ"], ["Trang chủ của một website là gì?", ["Trang có nhiều ảnh nhất", "Trang cuối cùng", "Trang mở ra đầu tiên khi truy cập", "Trang do em tự tạo"], 2, "Đáp án đúng: Trang mở ra đầu tiên khi truy cập.", "Dễ"], ["Đưa chuột vào liên kết, con trỏ chuột có hình gì?", ["Mũi tên", "Đồng hồ cát", "Chữ I", "Bàn tay"], 3, "Đáp án đúng: Bàn tay.", "Dễ"], ["Website là gì?", ["Nhiều trang web liên quan, cùng địa chỉ", "Một trình duyệt", "Một máy tính", "Một thiết bị mạng"], 0, "Đáp án đúng: Nhiều trang web liên quan, cùng địa chỉ.", "Vừa"], ["WWW là gì?", ["Một trình duyệt", "Mạng thông tin toàn cầu gồm các website", "Một máy tính", "Một trang web"], 1, "Đáp án đúng: Mạng thông tin toàn cầu gồm các website.", "Vừa"], ["Muốn mở một trang web, em làm thế nào?", ["Gõ địa chỉ vào Word", "Nháy đúp màn hình nền", "Gõ địa chỉ vào thanh địa chỉ, nhấn Enter", "Tắt máy rồi bật lại"], 2, "Đáp án đúng: Gõ địa chỉ vào thanh địa chỉ, nhấn Enter.", "Vừa"], ["Trang web có thể chứa những gì?", ["Chỉ có chữ", "Chỉ có hình ảnh", "Chỉ có số", "Văn bản, hình ảnh, âm thanh, video, liên kết"], 3, "Đáp án đúng: Văn bản, hình ảnh, âm thanh, video, liên kết.", "Vừa"], ["Muốn xem thời tiết chính xác, em chọn nguồn nào?", ["Bài đăng không rõ người viết", "Trang chính thức nchmf.gov.vn", "Tin đồn trên nhóm chat", "Trang quảng cáo"], 1, "Đáp án đúng: Trang chính thức nchmf.gov.vn.", "Thử thách"], ["Câu nào sau đây đúng?", ["Website và trang web là một", "Trình duyệt là một website", "Một website có thể gồm nhiều trang web", "Trang chủ là trang cuối cùng"], 2, "Đáp án đúng: Một website có thể gồm nhiều trang web.", "Thử thách"]], "vd": {"type": "write", "title": "Vận dụng: Trang web nào đáng tin?", "prompts": ["Tin thời tiết trên trang chính thức và một bài đăng mạng xã hội không rõ người viết. Em tin nguồn nào?"], "hint": ["Tin trang chính thức (.gov.vn), báo chí chính thống.", "Xem có tên tác giả, ngày đăng không.", "Kiểm tra nguồn trước khi tin và chia sẻ."]}}, "7": {"n": 7, "title": "Bài 7. Tìm kiếm thông tin trên Internet", "goals": ["Biết máy tìm kiếm và kết quả tìm kiếm là gì.", "Chọn được từ khoá, biết dùng dấu ngoặc kép “ ”.", "Tìm, lọc, sao chép, lưu thông tin và kiểm tra lại trước khi dùng."], "kd": {"type": "mcq", "title": "Trò chơi: Hỏi cô thủ thư", "items": [{"q": "Em muốn mượn cuốn “Kĩ thuật trồng lúa nước”. Em hỏi cô thủ thư câu nào thì được đưa đúng sách nhanh nhất?", "o": ["“Cô cho em mượn sách.”", "“Cô cho em sách về cây lúa.”", "“Cô cho em cuốn Kĩ thuật trồng lúa nước.”"], "a": 2, "fb": "Đúng rồi! Hỏi càng rõ, tìm càng nhanh, càng đúng. Internet giống một thư viện khổng lồ, hôm nay em học cách “hỏi” Internet thật rõ ràng."}]}, "cards": [["Máy tìm kiếm là gì?", "<p>Máy tìm kiếm là một <b>website đặc biệt</b>, giúp em tìm thông tin trên Internet nhanh chóng qua các <b>từ khoá</b>.</p><ul><li>Ví dụ: Google, Bing, Cốc Cốc.</li><li>Giống cô thủ thư: từ khoá là câu em hỏi cô.</li></ul>"], ["Kết quả tìm kiếm là gì?", "<p>Kết quả tìm kiếm là <b>danh sách các liên kết</b>.</p><ul><li>Liên kết có thể là văn bản, hình ảnh hoặc video.</li><li>Ví dụ gõ “bánh chưng”: Cách gói bánh chưng, Hình ảnh bánh chưng, Video gói bánh chưng…</li></ul>"], ["Từ khoá là gì?", "<p><b>Từ khoá</b> là từ hoặc cụm từ liên quan đến nội dung cần tìm, do em gõ vào máy tìm kiếm.</p><ul><li>Xem thời tiết: <i>thời tiết hôm nay</i></li><li>Học gói bánh: <i>cách gói bánh chưng</i></li></ul>"], ["Dấu ngoặc kép “ ”", "<ul><li><i>trồng lúa nước</i> (không ngoặc kép): tìm trang có đủ 3 từ ở bất kì đâu.</li><li><i>“trồng lúa nước”</i> (có ngoặc kép): chỉ tìm trang có đúng cụm từ liền nhau.</li><li>Ngoặc kép giúp <b>thu hẹp phạm vi tìm kiếm</b>: ít kết quả hơn, đúng ý hơn.</li></ul>"], ["Bốn bước tìm kiếm", "<ol><li>Mở trình duyệt</li><li>Vào google.com.vn</li><li>Gõ từ khoá, nhấn Enter</li><li>Nháy vào kết quả</li></ol>"], ["Lọc, sao chép và lưu thông tin", "<ul><li><b>Lọc:</b> nháy Hình ảnh, Tin tức hoặc Video dưới ô tìm kiếm.</li><li><b>Sao chép:</b> bôi đen, Ctrl + C, mở tệp văn bản, Ctrl + V. Ghi kèm trang nguồn.</li><li><b>Lưu ảnh:</b> nháy nút phải chuột vào hình, chọn Lưu hình ảnh thành…</li></ul>"], ["AI trả lời có đúng không?", "<ul><li>Câu trả lời của AI <b>có thể sai</b>.</li><li>Đối chiếu với ít nhất 2 nguồn đáng tin cậy.</li><li>Chưa chắc thì hỏi thầy cô trước khi dùng.</li></ul>"], ["Ghi nhớ", "<ul><li>Máy tìm kiếm giúp tìm thông tin nhanh qua từ khoá.</li><li>Kết quả tìm kiếm là danh sách các liên kết.</li><li>Chọn từ khoá phù hợp; đặt trong ngoặc kép “ ” để thu hẹp phạm vi tìm kiếm.</li></ul><p><b>Hỏi rõ thì tìm nhanh – muốn đúng cả cụm thì đặt trong ngoặc kép.</b></p>"]], "checks": [{"type": "mcq", "q": "Dùng máy tìm kiếm, em nhận được gì?", "o": ["Danh sách liên kết trỏ đến các trang web có chứa từ khoá", "Nội dung thông tin cần tìm trên một trang web", "Danh sách địa chỉ các trang web có chứa thông tin cần tìm", "Danh sách liên kết dạng văn bản"], "a": [0], "fb": "Kết quả tìm kiếm là danh sách liên kết (văn bản, hình ảnh, video) đến các trang có chứa từ khoá."}, {"type": "mcq", "q": "Máy tìm kiếm là công cụ hỗ trợ … trên Internet theo yêu cầu của người sử dụng.", "o": ["tìm kiếm thông tin", "gửi thư", "soạn thảo văn bản", "vẽ hình"], "a": [0], "fb": "Máy tìm kiếm hỗ trợ tìm kiếm thông tin trên Internet."}, {"type": "mcq", "q": "(SGK) Khi tìm kiếm thông tin bằng máy tìm kiếm, kết quả là danh sách liên kết dưới dạng nào?", "o": ["Văn bản", "Hình ảnh", "Video", "Văn bản, hình ảnh, video"], "a": [3], "fb": "Các liên kết có thể là văn bản, hình ảnh hoặc video."}, {"type": "mcq", "q": "(SGK) Để tìm thông tin về lớp vỏ Trái Đất, em dùng từ khoá nào để thu hẹp phạm vi tìm kiếm?", "o": ["Trái Đất", "Lớp vỏ Trái Đất", "“lớp vỏ Trái Đất”", "“lớp vỏ” + “Trái Đất”"], "a": [2], "fb": "Đặt cả cụm trong dấu ngoặc kép để thu hẹp phạm vi tìm kiếm."}], "games": [{"type": "sort", "title": "Máy tìm kiếm bằng giấy", "intro": "Từ khoá “trồng lúa nước”. Xếp mỗi trang web vào đúng giỏ.", "bins": ["Có đúng cụm “trồng lúa nước” liền nhau", "Có đủ 3 từ nhưng không liền nhau", "Không có đủ 3 từ"], "items": [["Cách trồng lúa nước ở đồng bằng", 0], ["Kĩ thuật trồng lúa nước năng suất cao", 0], ["Nước ta trồng nhiều lúa gạo để xuất khẩu", 1], ["Tưới nước cho ruộng lúa mới trồng", 1], ["Lúa nước – cây lương thực chính của Việt Nam", 2], ["Trồng cây ăn quả trên đồi", 2], ["Cách trồng rau sạch tại nhà", 2], ["Nước mắm truyền thống", 2]]}, {"type": "order", "title": "Xếp thứ tự: Bốn bước tìm kiếm", "intro": "Nháy lần lượt các bước theo đúng thứ tự.", "steps": ["Mở trình duyệt", "Vào google.com.vn", "Gõ từ khoá, nhấn Enter", "Nháy vào kết quả"]}], "ot": [["Đâu là một máy tìm kiếm?", ["Google (google.com.vn)", "Microsoft Word", "Paint", "Microsoft Excel"], 0, "Đáp án đúng: Google (google.com.vn).", "Dễ"], ["Từ khoá là gì?", ["Mật khẩu hộp thư", "Từ, cụm từ liên quan điều cần tìm", "Tên máy tính", "Địa chỉ nhà"], 1, "Đáp án đúng: Từ, cụm từ liên quan điều cần tìm.", "Dễ"], ["Kết quả tìm kiếm là gì?", ["Một trang duy nhất", "Một tệp ảnh", "Danh sách liên kết đến các trang web", "Một bức thư"], 2, "Đáp án đúng: Danh sách liên kết đến các trang web.", "Dễ"], ["Gõ từ khoá xong, em nhấn phím nào?", ["Esc", "Delete", "Shift", "Enter"], 3, "Đáp án đúng: Enter.", "Dễ"], ["Muốn thu hẹp phạm vi tìm kiếm, em đặt từ khoá trong dấu gì?", ["Dấu ngoặc kép “ ”", "Dấu chấm", "Dấu phẩy", "Dấu cách"], 0, "Đáp án đúng: Dấu ngoặc kép “ ”.", "Vừa"], ["Tìm cách làm bánh tét, từ khoá nào tốt nhất?", ["bánh", "“cách làm bánh tét”", "làm", "Tết"], 1, "Đáp án đúng: “cách làm bánh tét”.", "Vừa"], ["Bước đầu tiên khi tìm kiếm thông tin là gì?", ["Nháy vào kết quả", "Nhấn Enter", "Mở trình duyệt, vào trang tìm kiếm", "Gõ từ khoá"], 2, "Đáp án đúng: Mở trình duyệt, vào trang tìm kiếm.", "Vừa"], ["Muốn tìm hình ảnh, em chọn mục nào?", ["Tin tức", "Video", "Mua sắm", "Hình ảnh"], 3, "Đáp án đúng: Hình ảnh.", "Vừa"], ["AI trả lời câu hỏi của em. Em nên làm gì?", ["Chép ngay vào bài", "Kiểm tra lại với sách, trang tin cậy", "Gửi cho cả lớp", "Tin tuyệt đối"], 1, "AI có thể trả lời sai.", "Thử thách"], ["Tìm tác giả bài thơ “Đi học”, từ khoá nào hiệu quả nhất?", ["thơ", "đi", "“Đi học” tác giả", "học"], 2, "Đáp án đúng: “Đi học” tác giả.", "Thử thách"]], "vd": {"type": "write", "title": "Vận dụng: Văn Miếu – Quốc Tử Giám", "prompts": ["Cùng bố mẹ tìm trên Internet với từ khoá “Văn Miếu Quốc Tử Giám”.", "Văn Miếu được xây năm nào? Vị vua nào cho xây?", "Bia Tiến sĩ có ý nghĩa gì?", "Ghi rõ trang web nguồn em đã dùng."], "hint": []}}, "8": {"n": 8, "title": "Bài 8. Thư điện tử", "goals": ["Biết thư điện tử là gì; biết ưu điểm và nhược điểm cơ bản của dịch vụ thư điện tử.", "Biết tài khoản, hộp thư, thành phần của địa chỉ thư điện tử.", "Biết cách đăng kí tài khoản; đăng nhập, soạn, gửi, đăng xuất hộp thư."], "kd": {"type": "mcq", "title": "Bức thư đi bao lâu?", "items": [{"q": "Bố bạn Lan đi làm ở thành phố xa. Lan muốn gửi bố ảnh giấy khen. Nếu gửi thư qua bưu điện, thư thường đi mất bao lâu?", "o": ["Vài giây", "Vài ngày", "Một năm"], "a": 1, "fb": "Đúng rồi! Thư qua bưu điện phải dán tem, mang ra bưu điện và thường mất vài ngày mới tới."}, {"q": "Có cách nào để bố nhận được ảnh giấy khen ngay hôm nay?", "o": ["Chờ bố về quê rồi đưa", "Gửi qua thư điện tử kèm ảnh", "Gửi thư qua bưu điện"], "a": 1, "fb": "Chính xác! Có một loại thư không cần tem, không cần đến bưu điện mà vẫn tới nơi chỉ sau vài giây. Đó là thư điện tử!"}]}, "cards": [["📧 Thư điện tử là gì?", "<p><b>Thư điện tử</b> (email hay e-mail) là thư được gửi và nhận bằng phương tiện điện tử. Thư điện tử là một trong những hình thức trao đổi thông tin được rất nhiều người sử dụng.</p>"], ["🛠 Dịch vụ thư điện tử", "<p><b>Dịch vụ thư điện tử</b> cung cấp các chức năng soạn thảo, gửi, nhận, chuyển tiếp, lưu trữ và quản lí thư điện tử cho người sử dụng. Một số nhà cung cấp dịch vụ thư điện tử miễn phí: Google, Yahoo, Microsoft,…</p>"], ["🔑 Tài khoản thư điện tử", "<p>Người sử dụng đăng kí với nhà cung cấp dịch vụ để mở <b>tài khoản thư điện tử</b>. Khi có tài khoản, em được cấp một <b>hộp thư điện tử</b> trên máy chủ thư điện tử cùng <b>tên đăng nhập</b> và <b>mật khẩu</b>. Hộp thư được gắn với một địa chỉ thư điện tử. Em cần ghi nhớ tên đăng nhập và mật khẩu.</p>"], ["✉️ Địa chỉ thư điện tử", "<p>Có dạng:</p><div class=\"env\"><b class=\"u\">&lt;tên đăng nhập&gt;</b><b class=\"a\">@</b><b class=\"d\">&lt;địa chỉ máy chủ thư điện tử&gt;</b></div><p>Ví dụ: <b style=\"color:#2f6fe0\">haiha1704200</b><b style=\"color:#e8382f\">@</b><b style=\"color:#1f9d55\">gmail.com</b></p><ul><li>Tên đăng nhập, mật khẩu: do em tự chọn khi đăng kí.</li><li>Địa chỉ máy chủ thư điện tử: do nhà cung cấp dịch vụ quy định.</li><li>@ là kí tự bắt buộc. Mỗi địa chỉ thư điện tử là duy nhất trên toàn cầu.</li></ul>"], ["👍 Ưu điểm", "<ul><li>Thời gian gửi và nhận nhanh, kịp thời.</li><li>Gửi thư cùng lúc cho nhiều người.</li><li>Gửi kèm được các tệp như văn bản, âm thanh, hình ảnh,…</li><li>Lưu trữ và tìm kiếm thư đã gửi, đã nhận dễ dàng.</li><li>Chi phí thấp, có nhiều dịch vụ miễn phí.</li></ul>"], ["⚠️ Nhược điểm", "<ul><li>Phải kết nối mạng mới sử dụng được.</li><li>Có thể kèm theo virus máy tính.</li><li>Có thể bị làm phiền với các thư rác.</li><li>Có thể bị lừa đảo bởi các thư giả mạo.</li></ul>"], ["🖱 Tạo tài khoản và dùng hộp thư", "<p><b>Tạo tài khoản:</b> truy cập mail.google.com → nháy <b>Tạo tài khoản</b> → nhập đủ thông tin → <b>Tiếp theo</b> → xác nhận số điện thoại (nếu có) → làm theo hướng dẫn → thấy <b>Chào mừng bạn!</b> là xong. Trẻ vị thành niên cần có sự đồng ý, trợ giúp và quản lí của phụ huynh.</p><p><b>Dùng hộp thư:</b> đăng nhập → nháy tên người gửi hoặc tiêu đề để mở thư → <b>Soạn thư</b> (nhập địa chỉ người nhận, tiêu đề, nội dung; nháy 📎 để gửi kèm tệp) → <b>Gửi</b>.</p>"], ["🛡 Dùng thư an toàn", "<p><b>Đăng xuất</b> khi không dùng hộp thư để tránh bị người khác sử dụng. Đặt mật khẩu mạnh và giữ bí mật; không mở thư, tệp đính kèm lạ; không gửi mật khẩu cho ai; cẩn thận với thư rác, thư giả mạo; viết thư lịch sự.</p>"]], "checks": [{"type": "input", "q": "Tách địa chỉ thư: thanhlong.dd@gmail.com (dạng &lt;tên đăng nhập&gt;@&lt;địa chỉ máy chủ thư điện tử&gt;)", "fields": [["Tên đăng nhập", ["thanhlong.dd"]], ["Địa chỉ máy chủ thư điện tử", ["gmail.com"]]], "fb": "Phần trước @ là tên đăng nhập, phần sau @ là địa chỉ máy chủ thư điện tử."}, {"type": "mcq", "q": "(SGK) Địa chỉ thư điện tử nào sau đây không đúng?", "o": ["khoa123@gmail.com", "minhtuan.gmail.com", "nmha@hnmu.edu.vn", "thuyk39@yahoo.com"], "a": [1], "fb": "minhtuan.gmail.com không đúng vì thiếu kí tự bắt buộc @."}], "games": [{"type": "sort", "title": "Bưu điện hay Thư điện tử?", "intro": "Nháy chọn một thẻ, rồi nháy vào giỏ đúng của thẻ đó.", "bins": ["📮 Thư qua bưu điện", "📧 Thư điện tử"], "items": [["Gửi và nhận nhanh, kịp thời", 1], ["Gửi cùng lúc cho nhiều người", 1], ["Gửi kèm tệp văn bản, âm thanh, hình ảnh", 1], ["Chi phí thấp, nhiều dịch vụ miễn phí", 1], ["Phải kết nối mạng mới dùng được", 1], ["Có thể bị làm phiền bởi thư rác", 1], ["Phải dán tem, ghi phong bì", 0], ["Thường mất vài ngày mới tới", 0], ["Gửi được quà, đồ vật thật", 0], ["Không cần kết nối mạng", 0]]}, {"type": "mail", "title": "Hộp thư tập luyện", "intro": "Đăng nhập, mở thư, trả lời, đính kèm, gửi, đăng xuất"}, {"type": "spam", "title": "Thư nào là thư rác?", "intro": "Vận dụng 1 trong SGK"}, {"type": "oc", "title": "Giải ô chữ", "intro": "Trò chơi cuối Bài 8 trong SGK"}], "ot": [["Địa chỉ thư điện tử luôn có kí tự bắt buộc nào?", ["@", "#", "&", "%"], 0, "Địa chỉ thư có dạng <tên đăng nhập>@<địa chỉ máy chủ thư điện tử>; @ là kí tự bắt buộc.", "Dễ"], ["Muốn gửi kèm tệp ảnh, em nháy nút nào?", ["Đính kèm (hình kẹp giấy)", "Gửi", "Xoá", "Trả lời"], 0, "Nháy nút Đính kèm (hình kẹp giấy) nếu có gửi kèm tệp.", "Dễ"], ["Ưu điểm của dịch vụ thư điện tử là gì?", ["Gửi nhanh, cùng lúc cho nhiều người", "Phải dán tem", "Gửi rất chậm", "Chỉ gửi được chữ"], 0, "Thời gian gửi và nhận nhanh, kịp thời; gửi được cùng lúc cho nhiều người.", "Dễ"], ["Viết thư xong, muốn thư được chuyển đi em nháy nút nào?", ["Gửi", "Xoá", "Đính kèm", "Đăng xuất"], 0, "Nháy nút Gửi để thư được chuyển đi.", "Dễ"], ["Trong an.le@gmail.com, tên đăng nhập là gì?", ["an.le", "gmail.com", "@", "an.le@gmail"], 0, "Phần đứng trước @ là tên đăng nhập, do người dùng tự chọn.", "Vừa"], ["Trong an.le@gmail.com, địa chỉ máy chủ thư điện tử là gì?", ["gmail.com", "an.le", "@gmail", "an"], 0, "Phần đứng sau @ là địa chỉ máy chủ thư điện tử, do nhà cung cấp dịch vụ quy định.", "Vừa"], ["Thư điện tử có hạn chế nào dưới đây so với các hình thức gửi thư khác? (SGK)", ["Phải phòng tránh virus, thư rác", "Không đồng thời gửi được cho nhiều người", "Thời gian gửi thư lâu", "Chi phí thấp"], 0, "Thư điện tử có thể kèm virus và bị làm phiền bởi thư rác; các ý còn lại không phải hạn chế.", "Vừa"], ["Một người có thể mở được nhiều tài khoản thư điện tử không? (SGK)", ["Có, một người có thể mở nhiều tài khoản", "Không, mỗi người chỉ được một tài khoản", "Chỉ người lớn mới mở được", "Phải trả tiền mới mở được"], 0, "Một người có thể mở nhiều tài khoản; mỗi tài khoản có một địa chỉ thư khác nhau.", "Vừa"], ["Khi tạo tài khoản thư điện tử, em không cần khai báo gì? (SGK)", ["Địa chỉ nhà", "Họ và tên", "Ngày sinh", "Hộp thư của phụ huynh"], 0, "Khi tạo tài khoản cần khai báo họ tên, ngày sinh; trẻ vị thành niên cần phụ huynh quản lí. Không cần khai báo địa chỉ nhà.", "Thử thách"], ["Thứ tự soạn và gửi thư mới nào đúng?", ["Soạn thư → nhập địa chỉ người nhận, tiêu đề, nội dung → Gửi", "Gửi → Soạn thư → nhập nội dung", "Nhập nội dung → Gửi → Soạn thư", "Gửi → nhập địa chỉ → Soạn thư"], 0, "Nháy Soạn thư, nhập địa chỉ người nhận, tiêu đề, nội dung rồi nháy Gửi.", "Thử thách"]], "vd": {"type": "vd8", "title": "Vận dụng: Thư gửi bố"}}, "9": {"n": 9, "title": "Bài 9. An toàn thông tin trên Internet", "goals": ["Biết các nguy cơ khi dùng Internet và cách phòng tránh.", "Bảo vệ được thông tin, tài khoản cá nhân.", "Nhận ra tin nhắn lừa đảo, chia sẻ thông tin an toàn."], "kd": {"type": "open", "title": "Mở đầu: Chiếc máy tính bị treo", "q": "<ul><li>Minh tải một trò chơi trên mạng về cài.</li><li>Máy báo cảnh báo, Minh bỏ qua.</li><li>Máy tính bị treo, ảnh dã ngoại có thể bị mất.</li></ul><b>Minh đã gặp rắc rối gì? Vì sao?</b>", "a": []}, "cards": [["Trò chơi: Gọi tên nguy cơ", "<ul><li>Mỗi nhóm nhận một thẻ tình huống.</li><li>Đọc kĩ, gọi tên nguy cơ trong tình huống.</li><li>Đại diện nhóm báo cáo trước lớp.</li></ul>"], ["Năm nguy cơ khi dùng Internet", "<ul><li>Thông tin cá nhân bị lộ, bị đánh cắp.</li><li>Máy tính bị nhiễm virus, mã độc.</li><li>Bị lừa đảo, dụ dỗ, đe doạ, bắt nạt trên mạng.</li><li>Gặp thông tin không chính xác.</li><li>Nghiện Internet, nghiện trò chơi trên mạng.</li></ul>"], ["Bàn tay an toàn: 5 quy tắc", "<ul><li><b>Giữ an toàn:</b> không tiết lộ thông tin cá nhân.</li><li><b>Không gặp gỡ</b> người chỉ quen trên mạng.</li><li><b>Đừng chấp nhận</b> thư, lời mời của người lạ.</li><li><b>Kiểm tra</b> độ tin cậy của thông tin.</li><li><b>Hãy nói ra</b> với bố mẹ, thầy cô.</li></ul>"], ["Tiết 2 – Tình huống", "<p><b>Minh quên đăng xuất thư ở phòng máy. Người khác dùng nó gửi nội dung xấu. Điều gì có thể xảy ra với Minh?</b></p><p><i>Trả lời:</i></p><ul><li>Bạn bè hiểu lầm, Minh bị mang tiếng xấu.</li><li>Thư, thông tin riêng của Minh bị lộ.</li></ul><p>💡 Bài học: dùng xong luôn đăng xuất, nhất là ở máy dùng chung.</p>"], ["Mật khẩu mạnh", "<p>Dài từ 8 kí tự, có <b>chữ hoa</b>, <b>chữ thường</b>, <b>chữ số</b> và <b>kí tự đặc biệt</b> (@, #, !).</p><ul><li>Không dùng tên, ngày sinh, 123456.</li><li>Không cho ai biết mật khẩu, kể cả bạn thân.</li></ul>"], ["Bảo vệ thông tin, tài khoản", "<ul><li>Dùng xong luôn đăng xuất.</li><li>Đặt mật khẩu mạnh, giữ bí mật.</li><li>Nhờ người lớn cài phần mềm chống virus.</li><li>Tránh dùng mạng công cộng.</li><li>Không mở liên kết, tệp lạ; không kết bạn người lạ.</li></ul>"], ["Thông tin cá nhân là tài sản riêng của em.", "<p>Họ tên, địa chỉ, số điện thoại, ảnh, mật khẩu: em có quyền giữ bí mật và được pháp luật bảo vệ.</p>"], ["Có nên chia sẻ không?", "<p><b>Em nhận được qua mạng một số thông tin không tốt về một bạn cùng lớp.</b></p><p>Em có nên đăng lên mạng cho mọi người biết không?</p><p><i>Trả lời:</i></p><ul><li>Không. Tin có thể sai và làm tổn thương bạn.</li><li>Chỉ chia sẻ tin từ nguồn chính thống.</li></ul>"], ["Ghi nhớ", "<ul><li>Internet có nhiều nguy cơ: lộ thông tin, virus, lừa đảo, tin sai, nghiện.</li><li>Đặt mật khẩu mạnh, giữ bí mật, dùng xong đăng xuất.</li><li>Không chia sẻ thông tin cá nhân, tin chưa kiểm chứng.</li></ul><p><b>Có chuyện không hay trên mạng: hãy nói ra!</b></p>"]], "checks": [{"type": "mcq", "q": "(SGK) Em hãy tìm phương án sai. Khi dùng Internet có thể:", "o": ["Bị lôi kéo vào các hoạt động không lành mạnh", "Máy tính bị nhiễm virus hoặc mã độc", "Tin tưởng mọi nguồn thông tin trên mạng", "Bị lừa đảo hoặc lợi dụng"], "a": [2], "fb": "C sai vì thông tin trên mạng có nhiều nguồn chưa được kiểm duyệt, không được tin tưởng tất cả."}, {"type": "mcq", "q": "Việc làm nào được khuyến khích?", "o": ["Mở thư điện tử do người lạ gửi", "Tải phần mềm miễn phí không có kiểm duyệt", "Liên tục vào mạng xã hội để cập nhật tin", "Vào trang tìm kiếm để tìm tư liệu làm bài tập"], "a": [3], "fb": "Cuối tiết 1: mỗi em viết “vé ra về”."}, {"type": "mcq", "q": "Việc nào có thể khiến em gặp nguy cơ?", "o": ["Tải phần mềm, tệp miễn phí trên Internet", "Mở liên kết trong thư không rõ nguồn gốc", "Định kì thay đổi mật khẩu", "Bị đe doạ nhưng giấu bố mẹ, thầy cô", "Làm theo hướng dẫn dùng thuốc trên mạng"], "a": [0, 1, 3, 4], "fb": "C là việc làm tốt giúp bảo vệ tài khoản."}], "games": [{"type": "sort", "title": "Mật khẩu mạnh hay yếu?", "intro": "Phiếu học tập số 1: xếp từng mật khẩu vào mạnh hoặc yếu.", "bins": ["Yếu", "Mạnh"], "items": [["123456", 0], ["lan2012", 0], ["matkhau", 0], ["Que!Lua7Xanh", 1], ["Lan@2012", 0], ["Tr@uVang#Dong9", 1]]}, {"type": "sort", "title": "Vận dụng: Thám tử lừa đảo", "intro": "Giơ thẻ đỏ (lừa đảo) hoặc xanh (an toàn).", "bins": ["Lừa đảo", "An toàn"], "items": [["Bạn trúng xe máy! Gửi mã OTP để nhận.", 0], ["Cô nhắc: thứ Hai mặc đồng phục. (nhóm lớp)", 1], ["Mẹ đổi số mới, đọc mật khẩu Facebook cho mẹ.", 0], ["Con anh chị bị tai nạn, chuyển gấp 10 triệu.", 0], ["Nhận quà miễn phí, bấm link này ngay!", 0]]}], "ot": [["Mật khẩu nào mạnh nhất?", ["Tin6@Lop6#2026", "123456", "ngaysinh", "abc"], 0, "Mật khẩu mạnh có chữ hoa, chữ thường, số và kí tự đặc biệt.", "Dễ"], ["Khi bị bắt nạt trên mạng, em nên làm gì?", ["Im lặng chịu đựng", "Báo ngay cho cha mẹ, thầy cô", "Đáp trả lại", "Xoá máy tính"], 1, "Đáp án đúng: Báo ngay cho cha mẹ, thầy cô.", "Dễ"], ["Thông tin nào KHÔNG nên đưa lên mạng?", ["Bức tranh em vẽ", "Câu đố vui", "Địa chỉ nhà, mật khẩu", "Lời chúc mừng"], 2, "Đáp án đúng: Địa chỉ nhà, mật khẩu.", "Dễ"], ["Phần mềm diệt virus giúp gì?", ["Chơi game nhanh", "Soạn văn bản", "Vẽ tranh", "Phát hiện và diệt virus"], 3, "Đáp án đúng: Phát hiện và diệt virus.", "Dễ"], ["Người lạ trên mạng hẹn gặp em. Em làm gì?", ["Không đi và báo cha mẹ", "Đi một mình", "Rủ bạn đi cùng", "Giữ bí mật"], 0, "Đáp án đúng: Không đi và báo cha mẹ.", "Vừa"], ["Nghiện mạng gây tác hại gì?", ["Học giỏi hơn", "Ảnh hưởng sức khoẻ, học tập", "Ngủ ngon hơn", "Mắt sáng hơn"], 1, "Đáp án đúng: Ảnh hưởng sức khoẻ, học tập.", "Vừa"], ["Nhận được tệp lạ qua tin nhắn, em làm gì?", ["Mở ngay", "Chuyển cho bạn", "Không mở, xoá đi", "Cài đặt thử"], 2, "Đáp án đúng: Không mở, xoá đi.", "Vừa"], ["Dùng máy tính chung ở trường xong, em nên làm gì?", ["Lưu mật khẩu trên máy", "Để nguyên tài khoản", "Viết mật khẩu ra giấy", "Đăng xuất các tài khoản"], 3, "Đáp án đúng: Đăng xuất các tài khoản.", "Vừa"], ["Bạn nhờ em đăng nhập tài khoản của bạn để chơi hộ. Em làm gì?", ["Đồng ý ngay", "Từ chối, khuyên bạn giữ mật khẩu", "Xin thêm mật khẩu email", "Đăng ảnh lên tài khoản bạn"], 1, "Đáp án đúng: Từ chối, khuyên bạn giữ mật khẩu.", "Thử thách"], ["Số lạ nhắn: “Nháy link này để nhận 1 triệu”. Đây là gì?", ["Quà thật", "Tin của nhà trường", "Lừa đảo", "Tin thời tiết"], 2, "Đáp án đúng: Lừa đảo.", "Thử thách"]], "vd": {"type": "write", "title": "Vận dụng: Có nên chia sẻ không?", "prompts": ["Một bạn quen trên mạng xin số điện thoại và địa chỉ nhà em để gặp nói chuyện.", "Em có nên cho không? Vì sao?"], "hint": ["Không cho. Người trên mạng có thể giấu tên thật.", "Chặn tài khoản nếu bị đòi hỏi, báo bố mẹ, thầy cô."]}}, "10": {"n": 10, "title": "Bài 10. Sơ đồ tư duy", "goals": ["Biết sơ đồ tư duy là gì và lợi ích của nó.", "Vẽ được sơ đồ tư duy trên giấy.", "Tạo được sơ đồ tư duy bằng phần mềm."], "kd": {"type": "open", "title": "Mở đầu: Cỗ máy thời gian", "q": "<i>Năm 50 tuổi, em tìm thấy cuốn sổ lưu niệm cũ của lớp mình.</i><br><ul><li>Cuốn sổ nên có những thông tin gì?</li><li>Làm sao sắp xếp các ý cho dễ nhìn, dễ nhớ?</li></ul>", "a": []}, "cards": [["Đoạn văn hay sơ đồ?", "<div>\n<div><p><b>NGÀY TẾT QUÊ EM</b></p></div>\n<div><x-shape kind=\"arrow-down\"></x-shape><x-shape kind=\"arrow-down\"></x-shape><x-shape kind=\"arrow-down\"></x-shape></div>\n<div>\n<div><h3>Món ăn</h3><p>bánh chưng<br>giò lụa</p></div>\n<div><h3>Hoạt động</h3><p>chúc Tết<br>chợ hoa</p></div>\n<div><h3>Trang trí</h3><p>câu đối đỏ<br>cành đào</p></div>\n</div>\n</div>", "wide"], ["Sơ đồ tư duy là gì?", "<p>Sơ đồ tư duy là cách trình bày thông tin <b>trực quan</b> bằng <b>văn bản</b>, <b>hình ảnh</b> và các <b>đường nối</b>.</p><ul><li>Giúp em dễ ghi nhớ, tổng hợp và phân tích vấn đề.</li><li>Giống một cái cây: gốc là <b>chủ đề chính</b>, cành là <b>chủ đề nhánh</b>, lá là <b>ý chi tiết</b>.</li></ul>"], ["Bốn bước tạo sơ đồ tư duy", "<ol><li>Viết chủ đề chính ở giữa</li><li>Vẽ các chủ đề nhánh</li><li>Thêm ý chi tiết, hình ảnh</li><li>Mở rộng nhánh con khi cần</li></ol><p>💡 Dùng <b>từ khoá ngắn</b> và <b>màu sắc</b> cho mỗi nhánh.</p>"], ["Nhóm em vẽ: Sổ lưu niệm lớp", "<ul><li>Chủ đề chính: Sổ lưu niệm lớp 6…</li><li>Gợi ý nhánh: thành viên, thầy cô, hoạt động, kỉ niệm.</li><li>Vẽ 10 phút, rồi treo lên tường để chấm chéo.</li></ul>"], ["Luyện tập", "<p><b>Vẽ sơ đồ tư duy trên giấy có hạn chế gì?</b></p><p><i>Trả lời:</i></p><ul><li>Khó sửa, khó thêm bớt nội dung.</li><li>Khó chia sẻ cho nhiều người ở xa.</li><li>Giấy dễ rách, khó lưu giữ lâu.</li></ul><p>💡 Phần mềm máy tính khắc phục được các hạn chế này. Cuối tiết: HS viết “vé ra về”.</p>"], ["Tiết 2 – Thực hành: MindMaple Lite", "<ol><li>File → New</li><li>Chọn mẫu → Create</li><li>Nhập chủ đề chính</li><li>Insert → Subtopic</li></ol><p>💡 Lưu bài: <b>File → Save</b>, tên <b>SoLuuNiem.emm</b>.</p>"], ["Làm cho sơ đồ đẹp hơn", "<ul><li>Bổ sung các nhánh còn thiếu.</li><li>Đổi màu sắc, kiểu đường nối.</li><li>Thêm hình ảnh, biểu tượng.</li><li>Chia sẻ cho thầy cô và các bạn.</li></ul>"], ["Vì sao nên dùng phần mềm?", "<ul><li>Tạo nhanh, dễ sửa chữa.</li><li>Dễ chia sẻ qua mạng, in ra giấy.</li><li>Dùng cho mọi môn học, mọi kế hoạch.</li></ul>"], ["AI gợi ý ý tưởng", "<p><b>AI có thể gợi ý các nhánh cho sơ đồ. Vậy em có cần tự suy nghĩ nữa không?</b></p><p><i>Trả lời:</i></p><ul><li>Có. AI chỉ gợi ý ý tưởng.</li><li>Em phải tự chọn ý đúng, phù hợp và sắp xếp lại.</li></ul><p>💡 AI giúp học nhanh, mở rộng hiểu biết, nhưng em vẫn là người suy nghĩ và chọn lọc.</p>"], ["Ghi nhớ", "<ul><li>Sơ đồ tư duy trình bày thông tin bằng chữ, hình và đường nối.</li><li>Gồm chủ đề chính, chủ đề nhánh, ý chi tiết.</li><li>Vẽ được trên giấy hoặc bằng phần mềm như MindMaple Lite.</li></ul><p><b>Gốc – cành – lá: chính – nhánh – chi tiết.</b></p>"]], "checks": [{"type": "mcq", "q": "Ưu điểm của vẽ sơ đồ trên giấy là gì?", "o": ["Dễ sắp xếp, thay đổi, thêm bớt nội dung", "Dễ đưa vào bài trình chiếu, gửi qua thư", "Nhanh chóng chia sẻ cho nhiều người ở xa", "Làm ở đâu cũng được, chỉ cần giấy bút"], "a": [3], "fb": "D: chỉ cần giấy và bút, thể hiện được phong cách riêng. A, B, C là ưu điểm của phần mềm."}], "games": [{"type": "order", "title": "Xếp thứ tự: Bốn bước tạo sơ đồ tư duy", "intro": "Nháy lần lượt các bước theo đúng thứ tự.", "steps": ["Viết chủ đề chính ở giữa", "Vẽ các chủ đề nhánh", "Thêm ý chi tiết, hình ảnh", "Mở rộng nhánh con khi cần"]}, {"type": "order", "title": "Xếp thứ tự: Vẽ sơ đồ bằng MindMaple Lite", "intro": "Nháy lần lượt các bước theo đúng thứ tự.", "steps": ["File → New", "Chọn mẫu → Create", "Nhập chủ đề chính", "Insert → Subtopic"]}], "ot": [["Sơ đồ tư duy trình bày thông tin bằng gì?", ["Chữ, hình ảnh và đường nối", "Chỉ bảng số", "Chỉ âm thanh", "Chỉ video"], 0, "Đáp án đúng: Chữ, hình ảnh và đường nối.", "Dễ"], ["Chủ đề chính đặt ở đâu?", ["Góc dưới", "Ở giữa", "Bên lề", "Cuối trang"], 1, "Đáp án đúng: Ở giữa.", "Dễ"], ["Phần mềm vẽ sơ đồ tư duy em đã học là gì?", ["Paint", "Word", "MindMaple Lite", "Excel"], 2, "Đáp án đúng: MindMaple Lite.", "Dễ"], ["Ý chi tiết nên viết như thế nào?", ["Cả đoạn văn dài", "Thật nhiều chữ", "Không cần viết", "Từ khoá ngắn gọn"], 3, "Đáp án đúng: Từ khoá ngắn gọn.", "Dễ"], ["Ưu điểm của vẽ sơ đồ trên giấy là gì?", ["Làm ở đâu cũng được, chỉ cần giấy bút", "Dễ gửi cho người ở xa", "Dễ sửa, thêm bớt", "Lưu giữ rất lâu"], 0, "Đáp án đúng: Làm ở đâu cũng được, chỉ cần giấy bút.", "Vừa"], ["Ưu điểm của vẽ bằng phần mềm là gì?", ["Cần nhiều bút màu", "Dễ sửa, thêm bớt, chia sẻ", "Không cần máy tính", "Không lưu được"], 1, "Đáp án đúng: Dễ sửa, thêm bớt, chia sẻ.", "Vừa"], ["Trong MindMaple Lite, tạo nhánh mới bằng lệnh nào?", ["File → Save", "File → New", "Insert → Subtopic", "Edit → Copy"], 2, "Đáp án đúng: Insert → Subtopic.", "Vừa"], ["Sơ đồ tư duy giúp em điều gì?", ["Gõ phím nhanh", "Tắt máy", "Sửa máy in", "Dễ ghi nhớ, tổng hợp kiến thức"], 3, "Đáp án đúng: Dễ ghi nhớ, tổng hợp kiến thức.", "Vừa"], ["Sơ đồ “Ngày Tết”: ý chi tiết nào hợp với nhánh “Món ăn”?", ["Câu đối đỏ", "Bánh chưng", "Đi chợ hoa", "Chúc Tết"], 1, "Đáp án đúng: Bánh chưng.", "Thử thách"], ["AI gợi ý các nhánh cho sơ đồ. Em nên làm gì?", ["Chép hết không cần đọc", "Không vẽ nữa", "Tự chọn lọc, sắp xếp ý phù hợp", "Nhờ AI làm bài hộ"], 2, "Đáp án đúng: Tự chọn lọc, sắp xếp ý phù hợp.", "Thử thách"]], "vd": {"type": "write", "title": "Vận dụng: Sơ đồ ôn Bài 9", "prompts": ["Chủ đề chính: An toàn trên Internet.", "Gợi ý nhánh: nguy cơ, quy tắc, bảo vệ tài khoản, lừa đảo.", "Chụp ảnh sơ đồ, gửi vào nhóm Zalo lớp."], "hint": []}}, "11": {"n": 11, "title": "Bài 11. Định dạng văn bản", "goals": ["Biết các chức năng của phần mềm soạn thảo.", "Biết định dạng đoạn và định dạng trang.", "Định dạng và in được văn bản."], "kd": {"type": "open", "title": "Mở đầu: Làm sổ lưu niệm bằng gì?", "q": "Viết tay vào sổ hay làm trên máy tính? Vì sao?", "a": ["Dễ sửa chữa, thêm bớt.", "Gửi thầy cô, các bạn góp ý.", "In nhiều bản, còn tệp lưu dự phòng.", "Làm trên máy tính bằng <b>phần mềm soạn thảo văn bản</b>."]}, "cards": [["Phần mềm soạn thảo văn bản", "<p><b>Chức năng cơ bản:</b></p><ul><li>Tạo, định dạng</li><li>Biên tập, sửa</li><li>Lưu trữ</li><li>In</li></ul><p><b>Chức năng nâng cao:</b></p><ul><li>Theo dõi thay đổi</li><li>Lưu đám mây</li><li>Làm việc cộng tác</li></ul>"], ["Đoạn văn bản", "<p>Đoạn là phần văn bản kết thúc khi em nhấn phím <b>Enter</b>.</p><ul><li>Lệnh định dạng đoạn: thẻ <b>Home</b>, nhóm <b>Paragraph</b>.</li><li>Gồm: căn lề, thụt lề, khoảng cách giữa các dòng.</li></ul>"], ["Bốn kiểu căn lề", "<ul><li><b>Căn trái:</b> Thẳng lề trái</li><li><b>Căn giữa:</b> Tiêu đề, ảnh</li><li><b>Căn phải:</b> Chữ kí, ngày tháng</li><li><b>Đều hai bên:</b> Nội dung bài</li></ul>"], ["Định dạng trang: thẻ Layout", "<ul><li><b>Orientation</b>: trang đứng (Portrait), trang ngang (Landscape).</li><li><b>Margins</b>: lề trái, phải, trên, dưới.</li><li><b>Size</b>: khổ giấy, thường là A4.</li></ul>"], ["In văn bản", "<ol><li>Chọn File</li><li>Chọn Print</li><li>Xem trước khi in</li><li>Chọn máy in, nhấn Print</li></ol><p>💡 Luôn <b>xem trước</b> khi in để tiết kiệm giấy, mực.</p>"], ["Luyện tập", "<p><b>Trình bày bài thơ lục bát, em chọn kiểu căn lề nào? Vì sao?</b></p><p><i>Trả lời:</i></p><ul><li>Căn giữa.</li><li>Câu 6 chữ và câu 8 chữ dài khác nhau, căn giữa trông cân đối, đẹp mắt.</li></ul>"], ["Tiết 2 – Thực hành: Bài viết cảm nghĩ", "<ol><li>Nhập nội dung, chèn ảnh</li><li>Căn giữa tiêu đề, căn đều đoạn</li><li>Chọn hướng trang, lề trang</li><li>Xem trước, lưu bài</li></ol><p>💡 Lưu tên <b>CamNghiVeBan.docx</b>.</p>"], ["Vận dụng: Đơn xin nghỉ học", "<ul><li>Quốc hiệu, tiêu đề: căn giữa.</li><li>Nội dung: căn đều hai bên.</li><li>Chữ kí: căn phải.</li><li>Trang đứng, khổ A4.</li></ul>"], ["Ghi nhớ", "<ul><li>Phần mềm soạn thảo: gõ, sửa, lưu, in.</li><li>Định dạng đoạn: thẻ Home, nhóm Paragraph.</li><li>Định dạng trang: hướng trang, lề trang, khổ giấy.</li></ul><p><b>Gõ – Sửa – Lưu – In.</b></p>"]], "checks": [], "games": [{"type": "sort", "title": "Chọn hướng trang", "intro": "Văn bản nào nên dùng trang ngang?", "bins": ["Đứng", "Ngang"], "items": [["Đơn xin nghỉ học", 0], ["Báo cáo tổng kết năm học", 0], ["Sổ lưu niệm của lớp", 0], ["Sách ảnh phong cảnh", 1]]}, {"type": "order", "title": "Xếp thứ tự: In văn bản", "intro": "Nháy lần lượt các bước theo đúng thứ tự.", "steps": ["Chọn File", "Chọn Print", "Xem trước khi in", "Chọn máy in, nhấn Print"]}], "ot": [["Tiêu đề văn bản thường được căn lề thế nào?", ["Căn giữa", "Căn trái", "Căn phải", "Không căn"], 0, "Đáp án đúng: Căn giữa.", "Dễ"], ["Lệnh định dạng đoạn nằm ở thẻ nào?", ["Insert", "Home", "View", "File"], 1, "Đáp án đúng: Home.", "Dễ"], ["Hướng trang ngang là lựa chọn nào?", ["Portrait", "Margins", "Landscape", "Size"], 2, "Đáp án đúng: Landscape.", "Dễ"], ["Muốn in văn bản, em chọn lệnh nào?", ["Home → Copy", "Insert → Picture", "View → Zoom", "File → Print"], 3, "Đáp án đúng: File → Print.", "Dễ"], ["Một đoạn văn bản kết thúc khi em nhấn phím nào?", ["Enter", "Phím cách", "Tab", "Shift"], 0, "Đáp án đúng: Enter.", "Vừa"], ["Chữ kí cuối lá đơn nên căn lề thế nào?", ["Căn giữa", "Căn phải", "Căn trái", "Căn đều hai bên"], 1, "Đáp án đúng: Căn phải.", "Vừa"], ["Bài thơ lục bát nên căn lề thế nào?", ["Căn phải", "Căn đều hai bên", "Căn giữa", "Không căn"], 2, "Đáp án đúng: Căn giữa.", "Vừa"], ["Xem trước khi in giúp ích gì?", ["In nhanh hơn", "Đổi phông chữ", "Xoá văn bản", "Phát hiện lỗi, tiết kiệm giấy mực"], 3, "Đáp án đúng: Phát hiện lỗi, tiết kiệm giấy mực.", "Vừa"], ["Làm sách ảnh phong cảnh, em chọn hướng trang nào?", ["Trang đứng", "Trang ngang", "Lề thật rộng", "Khổ A5"], 1, "Ảnh phong cảnh thường rộng.", "Thử thách"], ["Đơn xin nghỉ học nên trình bày thế nào?", ["Trang ngang, tất cả căn phải", "Tất cả căn giữa", "Trang đứng, tiêu đề giữa, chữ kí phải", "Không cần định dạng"], 2, "Đáp án đúng: Trang đứng, tiêu đề giữa, chữ kí phải.", "Thử thách"]], "vd": {"type": "write", "title": "Vận dụng: Trang sổ lưu niệm", "prompts": ["Viết bài giới thiệu một hoạt động của lớp.", "Chèn ảnh, căn lề, định dạng trang.", "Gửi tệp cho thầy cô qua nhóm Zalo lớp."], "hint": []}}, "12": {"n": 12, "title": "Bài 12. Trình bày thông tin ở dạng bảng", "goals": ["Biết ưu điểm của bảng.", "Tạo được bảng, nhập dữ liệu.", "Chỉnh sửa được bảng."], "kd": {"type": "open", "title": "Mở đầu: Danh sách hay bảng?", "q": "Trình bày danh sách lớp trong sổ lưu niệm, em chọn liệt kê hay dùng bảng? Vì sao?", "a": ["Dùng bảng.", "Gọn gàng, dễ nhìn, dễ tìm, dễ so sánh."]}, "cards": [["Khảo sát nhanh: trò chơi em thích", "<table class=\"tb\">\n<tr><th>STT</th><th>Trò chơi</th><th>Bạn nam</th><th>Bạn nữ</th></tr>\n<tr><td>1</td><td>Kéo co</td><td>19</td><td>16</td></tr>\n<tr><td>2</td><td>Ném bóng trúng đích</td><td>12</td><td>15</td></tr>\n<tr><td>3</td><td>Lò cò tiếp sức</td><td>10</td><td>18</td></tr>\n<tr><td>4</td><td>Trốn tìm</td><td>8</td><td>10</td></tr>\n</table>", "wide"], ["Đọc bảng", "<p><b>Bảng có mấy cột, mấy hàng? Trò chơi nào cả lớp thích nhất?</b></p><p><i>Trả lời:</i></p><ul><li>4 cột, 5 hàng.</li><li>Kéo co: 19 + 16 = 35 bạn.</li></ul><p>💡 Nhờ bảng, em <b>tìm và so sánh</b> rất nhanh.</p>"], ["Bảng là gì?", "<p>Bảng gồm các <b>hàng</b> (nằm ngang) và các <b>cột</b> (đứng dọc). Chỗ hàng và cột gặp nhau là một <b>ô</b>.</p><ul><li>Bảng trình bày thông tin cô đọng.</li><li>Giúp dễ tìm kiếm, so sánh, tổng hợp.</li></ul>"], ["Tạo bảng", "<ol><li>Chọn thẻ Insert</li><li>Chọn Table</li><li>Kéo chuột chọn số hàng, cột</li><li>Nhập dữ liệu vào ô</li></ol><p>💡 Bảng lớn: <b>Insert → Table → Insert Table</b>, nhập số cột, số hàng.</p>"], ["Chỉnh sửa bảng: thẻ Layout", "<ul><li><b>Delete:</b> Xoá ô, hàng, cột, bảng</li><li><b>Insert:</b> Chèn thêm hàng, cột</li><li><b>Merge Cells:</b> Gộp nhiều ô</li><li><b>Split Cells:</b> Tách một ô</li></ul>"], ["Tiết 2 – Thực hành: Danh sách lớp", "<ol><li>Tạo bảng 4 cột, 4 hàng</li><li>Gộp 4 ô hàng đầu</li><li>Chèn ảnh, họ tên, ngày sinh</li><li>Căn giữa, lưu bài</li></ol><p>💡 Gộp ô: chọn ô → <b>Layout → Merge Cells</b>.</p>"], ["Luyện tập: Thời khoá biểu", "<ul><li>Tạo bảng 7 cột: Tiết, Thứ 2 → Thứ 7.</li><li>Mỗi hàng là một tiết học.</li><li>Lưu tên ThoiKhoaBieu.docx.</li></ul>"], ["Ghi nhớ", "<ul><li>Bảng gồm hàng, cột, ô.</li><li>Tạo bảng: Insert → Table.</li><li>Chỉnh sửa: thẻ Layout (xoá, chèn, gộp, tách).</li></ul><p><b>Hàng nằm ngang, cột đứng thẳng.</b></p>"]], "checks": [{"type": "mcq", "q": "Bảng được tạo có mấy cột, mấy hàng?: An nhập: Number of columns: 4; Number of rows: 35.", "o": ["4 cột, 35 hàng", "35 cột, 35 hàng", "35 cột, 4 hàng", "4 cột, 4 hàng"], "a": [0], "fb": "Columns là cột, rows là hàng."}, {"type": "mcq", "q": "Muốn xoá các hàng đã chọn trong bảng, em chọn lệnh nào?", "o": ["Delete Cells", "Delete Columns", "Delete Rows", "Delete Table"], "a": [2], "fb": "Rows là hàng."}], "games": [{"type": "order", "title": "Xếp thứ tự: Tạo bảng", "intro": "Nháy lần lượt các bước theo đúng thứ tự.", "steps": ["Chọn thẻ Insert", "Chọn Table", "Kéo chuột chọn số hàng, cột", "Nhập dữ liệu vào ô"]}], "ot": [["Bảng gồm những gì?", ["Các hàng và các cột", "Chỉ có hàng", "Chỉ có cột", "Chỉ có chữ"], 0, "Đáp án đúng: Các hàng và các cột.", "Dễ"], ["Lệnh tạo bảng là gì?", ["Home → Font", "Insert → Table", "File → Open", "View → Ruler"], 1, "Đáp án đúng: Insert → Table.", "Dễ"], ["Chỗ hàng và cột gặp nhau gọi là gì?", ["Trang", "Đoạn", "Ô", "Dòng chữ"], 2, "Đáp án đúng: Ô.", "Dễ"], ["Gộp nhiều ô thành một ô dùng lệnh nào?", ["Split Cells", "Delete", "Insert Below", "Merge Cells"], 3, "Đáp án đúng: Merge Cells.", "Dễ"], ["Columns nghĩa là gì?", ["Cột", "Hàng", "Ô", "Bảng"], 0, "Đáp án đúng: Cột.", "Vừa"], ["Muốn xoá các hàng đã chọn, em dùng lệnh nào?", ["Delete Columns", "Delete Rows", "Delete Table", "Delete Cells"], 1, "Đáp án đúng: Delete Rows.", "Vừa"], ["Di chuyển sang ô kế tiếp bằng phím nào?", ["Esc", "Ctrl", "Tab", "F1"], 2, "Đáp án đúng: Tab.", "Vừa"], ["Trình bày thông tin dạng bảng có ưu điểm gì?", ["Văn bản dài hơn", "Khó đọc hơn", "Tốn mực hơn", "Dễ tìm kiếm, so sánh"], 3, "Đáp án đúng: Dễ tìm kiếm, so sánh.", "Vừa"], ["Thời khoá biểu: 6 ngày, 5 tiết, thêm 1 cột “Tiết” và 1 hàng tiêu đề. Cần bảng nào?", ["6 cột, 5 hàng", "7 cột, 6 hàng", "5 cột, 7 hàng", "6 cột, 6 hàng"], 1, "Cột: 1 + 6 = 7; hàng: 1 + 5 = 6.", "Thử thách"], ["Bảng có 4 cột, 5 hàng thì có bao nhiêu ô?", ["9", "16", "20", "25"], 2, "4 × 5 = 20.", "Thử thách"]], "vd": {"type": "write", "title": "Vận dụng: Bảng theo dõi học bài", "prompts": ["Cột: Ngày, Môn học, Đã học xong, Ghi chú.", "Theo dõi trong một tuần.", "Gửi ảnh hoặc tệp vào nhóm Zalo lớp."], "hint": []}}, "13": {"n": 13, "title": "Bài 13. Thực hành: Tìm kiếm và thay thế", "goals": ["Biết tác dụng của công cụ tìm kiếm, thay thế.", "Tìm và thay thế được từ trong văn bản."], "kd": {"type": "open", "title": "Mở đầu: Đổi công thức làm kem", "q": "Đổi công thức <b>kem sữa chua dưa hấu</b> thành <b>kem sữa chua xoài</b>, em làm thế nào? Nếu văn bản dài 100 trang thì sao?", "a": ["Tìm từng chữ “dưa hấu” rồi gõ lại “xoài”.", "Văn bản dài: rất mất thời gian, dễ bỏ sót.", "Phần mềm có công cụ <b>Tìm kiếm và Thay thế</b>."]}, "cards": [["Tác dụng", "<p>Công cụ Tìm kiếm và Thay thế giúp tìm, thay từ hoặc cụm từ <b>nhanh chóng</b>, <b>chính xác</b>, <b>không bỏ sót</b>.</p><ul><li>Tiết kiệm thời gian khi sửa văn bản dài.</li></ul>"], ["Tìm kiếm (Ctrl + F)", "<ol><li>Chọn thẻ Home</li><li>Nhóm Editing, chọn Find</li><li>Gõ từ cần tìm</li><li>Nhấn Enter</li></ol><p>💡 Các từ tìm thấy được <b>tô màu</b> trong văn bản.</p>"], ["Thay thế (Ctrl + H)", "<ol><li>Home → Replace</li><li>Find what: từ cần tìm</li><li>Replace with: từ thay thế</li><li>Replace hoặc Replace All</li></ol><p>💡 <b>Replace</b>: thay từng chỗ. <b>Replace All</b>: thay tất cả.</p>"], ["Thực hành", "<ul><li>Mở tệp kemsuachua-duahau.docx.</li><li>Thay “dưa hấu” bằng “xoài”.</li><li>Lưu tên kemsuachua-xoai.docx.</li><li>Sửa đoạn văn: “hs” → “học sinh”, “ko” → “không”.</li></ul>"], ["Ghi nhớ", "<ul><li>Tìm kiếm: Home → Find (Ctrl + F).</li><li>Thay thế: Home → Replace (Ctrl + H).</li><li>Replace All thay tất cả cùng lúc.</li></ul><p><b>Tìm nhanh, thay đúng, không bỏ sót.</b></p>"]], "checks": [], "games": [{"type": "order", "title": "Sắp xếp các bước thay thế", "intro": "Nháy lần lượt các bước theo đúng thứ tự.", "steps": ["Nháy chuột vào thẻ Home.", "Trong nhóm Editing, chọn Replace.", "Gõ từ, cụm từ cần tìm.", "Gõ từ, cụm từ cần thay thế.", "Nháy nút Replace để thay lần lượt."]}, {"type": "order", "title": "Xếp thứ tự: Tìm kiếm (Ctrl + F)", "intro": "Nháy lần lượt các bước theo đúng thứ tự.", "steps": ["Chọn thẻ Home", "Nhóm Editing, chọn Find", "Gõ từ cần tìm", "Nhấn Enter"]}], "ot": [["Phím tắt mở công cụ tìm kiếm là gì?", ["Ctrl + F", "Ctrl + P", "Ctrl + S", "Ctrl + B"], 0, "Đáp án đúng: Ctrl + F.", "Dễ"], ["Phím tắt mở công cụ thay thế là gì?", ["Ctrl + C", "Ctrl + H", "Ctrl + V", "Ctrl + Z"], 1, "Đáp án đúng: Ctrl + H.", "Dễ"], ["Lệnh Find, Replace nằm ở nhóm nào của thẻ Home?", ["Font", "Paragraph", "Editing", "Styles"], 2, "Đáp án đúng: Editing.", "Dễ"], ["Muốn thay tất cả cùng lúc, em nháy nút nào?", ["Find", "Replace", "Find Next", "Replace All"], 3, "Đáp án đúng: Replace All.", "Dễ"], ["Gõ từ cần tìm vào ô nào?", ["Find what", "Replace with", "Font", "Size"], 0, "Đáp án đúng: Find what.", "Vừa"], ["Gõ từ thay thế vào ô nào?", ["Find what", "Replace with", "Find Next", "Cancel"], 1, "Đáp án đúng: Replace with.", "Vừa"], ["Công cụ Tìm kiếm và Thay thế có tác dụng gì?", ["Làm chữ to hơn", "Đổi màu nền", "Sửa nhanh, chính xác, không bỏ sót", "In văn bản"], 2, "Đáp án đúng: Sửa nhanh, chính xác, không bỏ sót.", "Vừa"], ["Sau khi tìm kiếm, các từ tìm thấy được hiển thị thế nào?", ["Bị xoá đi", "Chuyển sang trang khác", "Biến mất", "Được tô màu nổi bật"], 3, "Đáp án đúng: Được tô màu nổi bật.", "Vừa"], ["Thứ tự thay thế nào đúng?", ["Replace → Home → gõ từ", "Home → Replace → gõ từ tìm → gõ từ thay", "Gõ từ thay → Home → Replace", "Home → gõ từ → Find"], 1, "Đáp án đúng: Home → Replace → gõ từ tìm → gõ từ thay.", "Thử thách"], ["Văn bản có từ “hsg”. Thay tất cả “hs” bằng “học sinh” thì “hsg” thành gì?", ["hsg", "học sinh giỏi", "học sinhg", "bị xoá"], 2, "Replace All cần dùng cẩn thận.", "Thử thách"]], "vd": {"type": "write", "title": "Vận dụng: Sửa lỗi sổ lưu niệm", "prompts": ["Mở các tệp sổ lưu niệm đã làm.", "Tìm và sửa lỗi chính tả, từ viết tắt.", "Gửi tệp đã sửa vào nhóm Zalo lớp."], "hint": []}}, "14": {"n": 14, "title": "Bài 14. Thực hành tổng hợp: Hoàn thiện sổ lưu niệm", "goals": ["Tập hợp, bổ sung nội dung sổ lưu niệm.", "Định dạng, chèn ảnh, bảng, trang bìa.", "Hợp tác nhóm, chia sẻ sản phẩm."], "kd": {"type": "open", "title": "Năm 50 tuổi…", "q": "Cả lớp gặp lại nhau và cùng mở cuốn sổ lưu niệm do chính mình làm hôm nay.", "a": []}, "cards": [["Bước 1. Tập hợp nội dung", "<ol><li>Mở một tệp mới</li><li>Insert → Object</li><li>Chọn Text from File</li><li>Chọn các tệp đã làm</li></ol><p>💡 Các tệp của bạn trong nhóm được ghép vào <b>một tệp</b>.</p>"], ["Bước 2. Bổ sung, định dạng", "<ul><li>Xem lại sơ đồ tư duy ở Bài 10.</li><li>Thêm trang thầy cô, hoạt động của lớp.</li><li>Định dạng chữ, căn lề, chèn ảnh, bảng.</li><li>Sửa lỗi bằng Tìm kiếm và Thay thế.</li></ul>"], ["Bước 3. Tạo trang bìa", "<ol><li>Chọn thẻ Insert</li><li>Chọn Cover Page</li><li>Chọn một mẫu bìa</li><li>Sửa chữ, thay ảnh</li></ol><p>💡 Ghi rõ: <b>Sổ lưu niệm lớp 6/…</b>, năm học.</p>"], ["Bước 4. Xem lại nội dung", "<p><b>Tại sao chúng ta đưa nội dung này vào sổ lưu niệm?</b></p><p><i>Trả lời:</i></p><ul><li>Để ghi nhớ thầy cô, bạn bè.</li><li>Để lưu giữ kỉ niệm, hoạt động của lớp.</li><li>Để sau này cùng xem lại.</li></ul>"], ["Trình bày và đánh giá chéo", "<ul><li>Trang bìa đẹp, đúng tên lớp.</li><li>Nội dung đầy đủ.</li><li>Định dạng hợp lí, có bảng, có ảnh.</li><li>Không có lỗi chính tả.</li></ul>"], ["Ghi nhớ", "<ul><li>Ghép tệp: Insert → Object → Text from File.</li><li>Trang bìa: Insert → Cover Page.</li><li>Phần mềm soạn thảo: gõ, sửa, định dạng, lưu, in.</li></ul><p><b>Cùng nhau làm – cùng nhau nhớ.</b></p>"]], "checks": [], "games": [{"type": "order", "title": "Xếp thứ tự: Ghép các tệp vào một tệp", "intro": "Nháy lần lượt các bước theo đúng thứ tự.", "steps": ["Mở một tệp mới", "Insert → Object", "Chọn Text from File", "Chọn các tệp đã làm"]}, {"type": "order", "title": "Xếp thứ tự: Tạo trang bìa", "intro": "Nháy lần lượt các bước theo đúng thứ tự.", "steps": ["Chọn thẻ Insert", "Chọn Cover Page", "Chọn một mẫu bìa", "Sửa chữ, thay ảnh"]}], "ot": [["Tạo trang bìa bằng lệnh nào?", ["Insert → Cover Page", "Home → Font", "File → Save", "View → Zoom"], 0, "Đáp án đúng: Insert → Cover Page.", "Dễ"], ["Chèn ảnh vào văn bản bằng lệnh nào?", ["Home → Copy", "Insert → Picture", "File → Print", "Layout → Margins"], 1, "Đáp án đúng: Insert → Picture.", "Dễ"], ["Ghép nội dung tệp khác vào bằng lệnh nào?", ["File → New", "Home → Paste", "Insert → Object → Text from File", "View → Ruler"], 2, "Đáp án đúng: Insert → Object → Text from File.", "Dễ"], ["Lưu tệp bằng lệnh nào?", ["File → Print", "Home → Cut", "Insert → Table", "File → Save"], 3, "Đáp án đúng: File → Save.", "Dễ"], ["Làm sổ lưu niệm, em dùng phần mềm nào?", ["Soạn thảo văn bản", "Vẽ tranh", "Bảng tính", "Trình duyệt"], 0, "Đáp án đúng: Soạn thảo văn bản.", "Vừa"], ["Danh sách các bạn trong lớp nên trình bày thế nào?", ["Đoạn văn dài", "Dạng bảng", "Không cần", "Chỉ có ảnh"], 1, "Đáp án đúng: Dạng bảng.", "Vừa"], ["Sửa một lỗi chính tả lặp lại nhiều lần, em dùng gì?", ["Gõ lại từ đầu", "In ra rồi sửa", "Tìm kiếm và Thay thế", "Xoá tệp"], 2, "Đáp án đúng: Tìm kiếm và Thay thế.", "Vừa"], ["Làm việc nhóm hiệu quả là thế nào?", ["Một bạn làm hết", "Không trao đổi", "Mỗi bạn làm riêng, không ghép", "Phân công rõ, góp ý cho nhau"], 3, "Đáp án đúng: Phân công rõ, góp ý cho nhau.", "Vừa"], ["Việc nào KHÔNG phải chức năng của phần mềm soạn thảo?", ["Định dạng văn bản", "Diệt virus máy tính", "Chèn bảng", "In văn bản"], 1, "Đáp án đúng: Diệt virus máy tính.", "Thử thách"], ["Gửi tệp sổ lưu niệm cho cô qua thư điện tử thế nào?", ["Dán nội dung vào tiêu đề", "Chụp màn hình in ra", "Đính kèm tệp vào thư rồi Gửi", "Gửi thư trống"], 2, "Đáp án đúng: Đính kèm tệp vào thư rồi Gửi.", "Thử thách"]], "vd": {"type": "write", "title": "Vận dụng: Chia sẻ sản phẩm", "prompts": ["Gửi tệp sổ lưu niệm vào nhóm Zalo lớp.", "Thầy cô ghép thành cuốn sổ chung, in trưng bày."], "hint": []}}, "15": {"n": 15, "title": "Bài 15. Thuật toán", "goals": ["Biết thuật toán là gì.", "Xác định được đầu vào, đầu ra.", "Mô tả thuật toán bằng liệt kê, sơ đồ khối."], "kd": {"type": "open", "title": "Mở đầu: Gấp hình Đông-Tây-Nam-Bắc", "q": "<ul><li>Gấp hai đường chéo, mở ra.</li><li>Gấp bốn góc vào tâm.</li><li>Lật mặt bên kia.</li><li>Gấp tiếp bốn góc vào tâm.</li><li>Gấp đôi, luồn ngón tay vào bốn góc.</li><li>Chỉnh sửa các nếp gấp.</li></ul>", "a": []}, "cards": [["Suy nghĩ", "<p><b>Nếu đổi thứ tự bước 2 và bước 3, em có gấp được không? Trước khi gấp em cần gì? Gấp xong em được gì?</b></p><p><i>Trả lời:</i></p><ul><li>Không gấp được, vì sai trình tự.</li><li>Cần: tờ giấy hình vuông (đầu vào).</li><li>Được: hình gấp trò chơi (đầu ra).</li></ul>"], ["Thuật toán là gì?", "<p>Thuật toán là một dãy các chỉ dẫn <b>rõ ràng</b>, <b>có trình tự</b> sao cho khi thực hiện những chỉ dẫn này người ta giải quyết được vấn đề hoặc nhiệm vụ đã cho.</p><ul><li><b>Đầu vào</b> (Input): những gì cần có trước.</li><li><b>Đầu ra</b> (Output): kết quả nhận được.</li></ul>"], ["Thuật toán ở quanh em", "<ul><li><b>Nấu cơm:</b> Vo gạo, đổ nước, bật nồi</li><li><b>Gấp áo:</b> Gấp tay, gấp đôi</li><li><b>Giải toán:</b> Các bước giải</li></ul>"], ["AI cũng làm theo thuật toán", "<p>Máy tính và AI làm việc theo thuật toán do con người viết. Con người là người quyết định cuối cùng.</p>"], ["Các kí hiệu trong sơ đồ khối", "<svg class=\"sv\" aria-label=\"Bảng kí hiệu sơ đồ khối: ô van là bắt đầu hoặc kết thúc, hình bình hành là đầu vào hoặc đầu ra, hình chữ nhật là bước xử lí, hình thoi là kiểm tra điều kiện, mũi tên chỉ hướng thực hiện\" width=\"1664\" height=\"700\" viewBox=\"0 0 1664 700\">\n<g font-family=\"Times New Roman, serif\" font-size=\"48\" fill=\"#24173F\">\n<ellipse cx=\"180\" cy=\"70\" rx=\"160\" ry=\"55\" fill=\"#F2A93B\"/><text x=\"420\" y=\"86\">Bắt đầu hoặc kết thúc</text>\n<polygon points=\"60,170 340,170 300,270 20,270\" fill=\"#C9B8EA\"/><text x=\"420\" y=\"236\">Đầu vào hoặc đầu ra</text>\n<rect x=\"30\" y=\"320\" width=\"300\" height=\"100\" fill=\"#FDFCFF\" stroke=\"#4B2A8C\" stroke-width=\"6\"/><text x=\"420\" y=\"386\">Bước xử lí</text>\n<polygon points=\"180,460 320,520 180,580 40,520\" fill=\"#F7D9A8\" stroke=\"#B5651D\" stroke-width=\"4\"/><text x=\"420\" y=\"536\">Kiểm tra điều kiện</text>\n<line x1=\"40\" y1=\"650\" x2=\"290\" y2=\"650\" stroke=\"#4B2A8C\" stroke-width=\"8\"/><polygon points=\"290,630 330,650 290,670\" fill=\"#4B2A8C\"/><text x=\"420\" y=\"666\">Chỉ hướng thực hiện</text>\n</g></svg>", "wide"], ["Sơ đồ khối: Trung bình cộng của a và b", "<svg class=\"sv\" aria-label=\"Sơ đồ khối tính trung bình cộng: Bắt đầu, nhập a và b, tính TB bằng a cộng b chia 2, đưa ra TB, kết thúc\" width=\"1664\" height=\"720\" viewBox=\"0 0 1664 720\">\n<g font-family=\"Times New Roman, serif\" font-size=\"48\" fill=\"#24173F\" text-anchor=\"middle\">\n<ellipse cx=\"832\" cy=\"55\" rx=\"200\" ry=\"52\" fill=\"#F2A93B\"/><text x=\"832\" y=\"71\">Bắt đầu</text>\n<line x1=\"832\" y1=\"107\" x2=\"832\" y2=\"140\" stroke=\"#4B2A8C\" stroke-width=\"6\"/><polygon points=\"816,136 848,136 832,158\" fill=\"#4B2A8C\"/>\n<polygon points=\"640,160 1060,160 1024,250 604,250\" fill=\"#C9B8EA\"/><text x=\"832\" y=\"222\">Nhập a, b</text>\n<line x1=\"832\" y1=\"250\" x2=\"832\" y2=\"283\" stroke=\"#4B2A8C\" stroke-width=\"6\"/><polygon points=\"816,279 848,279 832,301\" fill=\"#4B2A8C\"/>\n<rect x=\"582\" y=\"303\" width=\"500\" height=\"90\" fill=\"#FDFCFF\" stroke=\"#4B2A8C\" stroke-width=\"6\"/><text x=\"832\" y=\"365\">TB = (a + b) : 2</text>\n<line x1=\"832\" y1=\"393\" x2=\"832\" y2=\"426\" stroke=\"#4B2A8C\" stroke-width=\"6\"/><polygon points=\"816,422 848,422 832,444\" fill=\"#4B2A8C\"/>\n<polygon points=\"640,446 1060,446 1024,536 604,536\" fill=\"#C9B8EA\"/><text x=\"832\" y=\"508\">Đưa ra TB</text>\n<line x1=\"832\" y1=\"536\" x2=\"832\" y2=\"569\" stroke=\"#4B2A8C\" stroke-width=\"6\"/><polygon points=\"816,565 848,565 832,587\" fill=\"#4B2A8C\"/>\n<ellipse cx=\"832\" cy=\"640\" rx=\"200\" ry=\"52\" fill=\"#F2A93B\"/><text x=\"832\" y=\"656\">Kết thúc</text>\n</g></svg>", "wide"], ["Tìm đầu vào, đầu ra", "<p><b>Thuật toán tìm ước chung lớn nhất (ƯCLN) của hai số tự nhiên a, b có đầu vào, đầu ra là gì?</b></p><p><i>Trả lời:</i></p><ul><li>Đầu vào: hai số tự nhiên a, b.</li><li>Đầu ra: ƯCLN của a và b.</li></ul>"], ["Ghi nhớ", "<ul><li>Thuật toán: dãy chỉ dẫn rõ ràng, có trình tự.</li><li>Có đầu vào và đầu ra.</li><li>Mô tả bằng liệt kê hoặc sơ đồ khối.</li></ul><p><b>Rõ ràng – đúng thứ tự – ra kết quả.</b></p>"]], "checks": [{"type": "mcq", "q": "Thuật toán là gì?", "o": ["Một dãy các cách giải quyết nhiệm vụ", "Một dãy các kết quả nhận được", "Một dãy chỉ dẫn rõ ràng, có trình tự để giải quyết nhiệm vụ", "Một dãy các dữ liệu đầu vào"], "a": [2], "fb": ""}], "games": [{"type": "order", "title": "Xếp thẻ: Pha nước chanh", "intro": "Nháy lần lượt các bước theo đúng thứ tự.", "steps": ["Chuẩn bị cốc, nước, chanh, đường", "Rót nước vào cốc", "Vắt chanh vào cốc", "Cho đường, khuấy đều", "Nếm thử: được cốc nước chanh"]}], "ot": [["Thuật toán là gì?", ["Dãy chỉ dẫn rõ ràng, có trình tự", "Một máy tính", "Một kết quả", "Một con số"], 0, "Đáp án đúng: Dãy chỉ dẫn rõ ràng, có trình tự.", "Dễ"], ["Hình ô van trong sơ đồ khối có ý nghĩa gì?", ["Đầu vào", "Bắt đầu hoặc kết thúc", "Xử lí", "Điều kiện"], 1, "Đáp án đúng: Bắt đầu hoặc kết thúc.", "Dễ"], ["Hình bình hành trong sơ đồ khối có ý nghĩa gì?", ["Bắt đầu", "Xử lí", "Đầu vào hoặc đầu ra", "Kết thúc"], 2, "Đáp án đúng: Đầu vào hoặc đầu ra.", "Dễ"], ["Hình chữ nhật trong sơ đồ khối có ý nghĩa gì?", ["Điều kiện", "Bắt đầu", "Đầu ra", "Bước xử lí"], 3, "Đáp án đúng: Bước xử lí.", "Dễ"], ["Thuật toán pha nước chanh có đầu vào là gì?", ["Nước, chanh, đường, cốc", "Cốc nước chanh", "Thìa đã khuấy", "Vị ngọt"], 0, "Đáp án đúng: Nước, chanh, đường, cốc.", "Vừa"], ["Thuật toán tính tổng hai số a, b có đầu ra là gì?", ["Hai số a và b", "Tổng a + b", "Số a", "Số b"], 1, "Đáp án đúng: Tổng a + b.", "Vừa"], ["Có những cách nào để mô tả thuật toán?", ["Vẽ tranh và hát", "Bảng và biểu đồ", "Liệt kê và sơ đồ khối", "Ảnh và video"], 2, "Đáp án đúng: Liệt kê và sơ đồ khối.", "Vừa"], ["Đổi thứ tự các bước gấp giấy thì sao?", ["Luôn đúng", "Nhanh hơn", "Đẹp hơn", "Có thể không ra kết quả đúng"], 3, "Đáp án đúng: Có thể không ra kết quả đúng.", "Vừa"], ["Thuật toán tìm ƯCLN của a, b có đầu vào là gì?", ["ƯCLN của a và b", "Hai số tự nhiên a, b", "Số 1", "Bội chung"], 1, "Đáp án đúng: Hai số tự nhiên a, b.", "Thử thách"], ["Tính trung bình cộng 3 số, thứ tự nào đúng?", ["Chia 3 → nhập → tính tổng", "Tính tổng → nhập → đưa ra", "Nhập → tính tổng → chia 3 → đưa ra", "Đưa ra → nhập → chia 3"], 2, "Đáp án đúng: Nhập → tính tổng → chia 3 → đưa ra.", "Thử thách"]], "vd": {"type": "write", "title": "Vận dụng", "prompts": ["Tìm đầu vào, đầu ra của thuật toán làm kem sữa chua xoài.", "Mô tả thuật toán tính điểm trung bình 3 môn: liệt kê và sơ đồ khối."], "hint": []}}, "16": {"n": 16, "title": "Bài 16. Các cấu trúc điều khiển", "goals": ["Biết cấu trúc tuần tự, rẽ nhánh, lặp.", "Vẽ được sơ đồ khối đơn giản.", "Nhận ra ba cấu trúc trong đời sống."], "kd": {"type": "open", "title": "Trò chơi: Đúng hay sai?", "q": "<ul><li>Bạn thứ nhất đọc câu trong phiếu.</li><li>Bạn thứ hai: gật đầu nếu đúng, lắc đầu nếu sai.</li><li>Mỗi câu đúng được 1 điểm, chơi trong 1 phút.</li></ul>", "a": []}, "cards": [["Suy nghĩ", "<p><b>Điều kiện để cặp chơi được cộng 1 điểm là gì?</b></p><p><i>Trả lời:</i></p><ul><li>Bạn thứ hai trả lời đúng.</li></ul>"], ["Cấu trúc tuần tự", "<p>Các bước được thực hiện <b>lần lượt</b> từ bắt đầu đến kết thúc.</p><ul><li>Ví dụ: gấp hình Đông-Tây-Nam-Bắc ở Bài 15.</li><li>Ví dụ: đánh răng, rửa mặt, ăn sáng, đi học.</li></ul>"], ["Cấu trúc rẽ nhánh", "<p>Tuỳ kết quả kiểm tra <b>điều kiện</b> đúng hay sai mà thực hiện nhánh tương ứng.</p><ul><li><b>Dạng thiếu</b>: Nếu… thì…</li><li><b>Dạng đủ</b>: Nếu… thì…, còn không thì…</li><li>Điều kiện vẽ bằng <b>hình thoi</b>.</li></ul>"], ["Rẽ nhánh dạng đủ: Gật hay lắc?", "<svg class=\"sv\" aria-label=\"Sơ đồ rẽ nhánh dạng đủ: kiểm tra câu khẳng định đúng không, nếu đúng thì gật đầu, nếu sai thì lắc đầu, sau đó kết thúc\" width=\"1664\" height=\"700\" viewBox=\"0 0 1664 700\">\n<g font-family=\"Times New Roman, serif\" font-size=\"48\" fill=\"#24173F\" text-anchor=\"middle\">\n<polygon points=\"832,20 1182,150 832,280 482,150\" fill=\"#F7D9A8\" stroke=\"#B5651D\" stroke-width=\"5\"/><text x=\"832\" y=\"166\">Câu đúng?</text>\n<line x1=\"482\" y1=\"150\" x2=\"300\" y2=\"150\" stroke=\"#4B2A8C\" stroke-width=\"6\"/><line x1=\"300\" y1=\"150\" x2=\"300\" y2=\"330\" stroke=\"#4B2A8C\" stroke-width=\"6\"/><polygon points=\"284,326 316,326 300,348\" fill=\"#4B2A8C\"/><text x=\"390\" y=\"130\">Đúng</text>\n<line x1=\"1182\" y1=\"150\" x2=\"1364\" y2=\"150\" stroke=\"#4B2A8C\" stroke-width=\"6\"/><line x1=\"1364\" y1=\"150\" x2=\"1364\" y2=\"330\" stroke=\"#4B2A8C\" stroke-width=\"6\"/><polygon points=\"1348,326 1380,326 1364,348\" fill=\"#4B2A8C\"/><text x=\"1274\" y=\"130\">Sai</text>\n<rect x=\"100\" y=\"350\" width=\"400\" height=\"100\" fill=\"#FDFCFF\" stroke=\"#4B2A8C\" stroke-width=\"6\"/><text x=\"300\" y=\"416\">Gật đầu</text>\n<rect x=\"1164\" y=\"350\" width=\"400\" height=\"100\" fill=\"#FDFCFF\" stroke=\"#4B2A8C\" stroke-width=\"6\"/><text x=\"1364\" y=\"416\">Lắc đầu</text>\n<polyline points=\"300,450 300,540 832,540\" fill=\"none\" stroke=\"#4B2A8C\" stroke-width=\"6\"/><polyline points=\"1364,450 1364,540 832,540 832,575\" fill=\"none\" stroke=\"#4B2A8C\" stroke-width=\"6\"/><polygon points=\"816,571 848,571 832,593\" fill=\"#4B2A8C\"/>\n<ellipse cx=\"832\" cy=\"645\" rx=\"200\" ry=\"50\" fill=\"#F2A93B\"/><text x=\"832\" y=\"661\">Kết thúc</text>\n</g></svg>", "wide"], ["Trò chơi: Nếu – thì", "<ul><li>Nếu em là học sinh lớp 6 thì đứng lên.</li><li>Nếu em đi học bằng xe đạp thì giơ tay trái, còn không thì giơ tay phải.</li><li>Câu nào là dạng thiếu, câu nào là dạng đủ?</li></ul>"], ["Luyện tập", "<p><b>Vẽ sơ đồ khối: “Nếu có kẻ trên mạng đe doạ thì em cần nói cho cha mẹ biết.”</b></p><p><i>Trả lời:</i></p><ul><li>Hình thoi: Có kẻ đe doạ trên mạng?</li><li>Đúng → Nói cho cha mẹ biết → Kết thúc.</li><li>Sai → Kết thúc.</li></ul><p>💡 Đây là rẽ nhánh <b>dạng thiếu</b>.</p>"], ["Tiết 2 – Suy nghĩ", "<p><b>Trong trò chơi Đúng hay sai, hoạt động nào được lặp lại? Khi nào trò chơi dừng?</b></p><p><i>Trả lời:</i></p><ul><li>Lặp lại: đọc phiếu và trả lời.</li><li>Dừng: khi hết thời gian 1 phút.</li></ul>"], ["Cấu trúc lặp", "<svg class=\"sv\" aria-label=\"Sơ đồ cấu trúc lặp: đọc phiếu và trả lời, kiểm tra còn thời gian không, nếu còn thì quay lại đọc phiếu, nếu hết thì kết thúc\" width=\"1664\" height=\"700\" viewBox=\"0 0 1664 700\">\n<g font-family=\"Times New Roman, serif\" font-size=\"48\" fill=\"#24173F\" text-anchor=\"middle\">\n<ellipse cx=\"832\" cy=\"50\" rx=\"200\" ry=\"48\" fill=\"#F2A93B\"/><text x=\"832\" y=\"66\">Bắt đầu</text>\n<line x1=\"832\" y1=\"98\" x2=\"832\" y2=\"128\" stroke=\"#4B2A8C\" stroke-width=\"6\"/><polygon points=\"816,124 848,124 832,146\" fill=\"#4B2A8C\"/>\n<rect x=\"532\" y=\"148\" width=\"600\" height=\"100\" fill=\"#FDFCFF\" stroke=\"#4B2A8C\" stroke-width=\"6\"/><text x=\"832\" y=\"214\">Đọc phiếu, trả lời</text>\n<line x1=\"832\" y1=\"248\" x2=\"832\" y2=\"278\" stroke=\"#4B2A8C\" stroke-width=\"6\"/><polygon points=\"816,274 848,274 832,296\" fill=\"#4B2A8C\"/>\n<polygon points=\"832,298 1162,408 832,518 502,408\" fill=\"#F7D9A8\" stroke=\"#B5651D\" stroke-width=\"5\"/><text x=\"832\" y=\"424\">Còn thời gian?</text>\n<polyline points=\"502,408 300,408 300,198 532,198\" fill=\"none\" stroke=\"#4B2A8C\" stroke-width=\"6\"/><polygon points=\"528,182 528,214 550,198\" fill=\"#4B2A8C\"/><text x=\"390\" y=\"390\">Đúng</text>\n<line x1=\"832\" y1=\"518\" x2=\"832\" y2=\"578\" stroke=\"#4B2A8C\" stroke-width=\"6\"/><polygon points=\"816,574 848,574 832,596\" fill=\"#4B2A8C\"/><text x=\"900\" y=\"566\">Sai</text>\n<ellipse cx=\"832\" cy=\"645\" rx=\"200\" ry=\"48\" fill=\"#F2A93B\"/><text x=\"832\" y=\"661\">Kết thúc</text>\n</g></svg>", "wide"], ["Ghi nhớ cấu trúc lặp", "<p>Cấu trúc lặp mô tả các bước được <b>thực hiện lặp lại</b>.</p><ul><li>Luôn có bước <b>kiểm tra điều kiện kết thúc</b> lặp.</li><li>Ba cấu trúc tuần tự, rẽ nhánh, lặp đủ để mô tả mọi thuật toán.</li></ul>"], ["Ghi nhớ", "<ul><li>Tuần tự: làm lần lượt từng bước.</li><li>Rẽ nhánh: Nếu… thì… (còn không thì…).</li><li>Lặp: làm lại đến khi điều kiện kết thúc.</li></ul><p><b>Lần lượt – Nếu thì – Lặp lại.</b></p>"]], "checks": [{"type": "mcq", "q": "Câu nào biểu diễn được bằng cấu trúc lặp?", "o": ["Nếu sáng mai trời mưa, em mang áo mưa", "Nếu chưa làm hết bài tập, em làm đến khi nào hết", "Nếu được nghỉ 3 ngày thì đi du lịch, còn không có kế hoạch khác"], "a": [1], "fb": "A: rẽ nhánh dạng thiếu. C: rẽ nhánh dạng đủ."}], "games": [{"type": "sort", "title": "Phân loại nhanh: T – R – L", "intro": "Giơ thẻ: Tuần tự, Rẽ nhánh hay Lặp?", "bins": ["Tuần tự", "Rẽ nhánh", "Lặp"], "items": [["Rửa tay, lau khô, ăn cơm", 0], ["Nếu trời nắng thì đội mũ", 1], ["Tưới từng luống rau đến khi hết", 2], ["Nếu đói thì ăn, còn không thì học bài", 1]]}], "ot": [["Ba cấu trúc điều khiển cơ bản là gì?", ["Tuần tự, rẽ nhánh, lặp", "Vào, ra, lưu", "Đầu, giữa, cuối", "Cộng, trừ, nhân"], 0, "Đáp án đúng: Tuần tự, rẽ nhánh, lặp.", "Dễ"], ["Hình thoi trong sơ đồ khối dùng để làm gì?", ["Bắt đầu", "Kiểm tra điều kiện", "Đầu vào", "Xử lí"], 1, "Đáp án đúng: Kiểm tra điều kiện.", "Dễ"], ["“Nếu trời mưa thì mang áo mưa” là cấu trúc nào?", ["Tuần tự", "Lặp", "Rẽ nhánh dạng thiếu", "Rẽ nhánh dạng đủ"], 2, "Đáp án đúng: Rẽ nhánh dạng thiếu.", "Dễ"], ["Các bước thực hiện lần lượt là cấu trúc nào?", ["Lặp", "Rẽ nhánh", "Điều kiện", "Tuần tự"], 3, "Đáp án đúng: Tuần tự.", "Dễ"], ["“Nếu … thì …, còn không thì …” là cấu trúc nào?", ["Rẽ nhánh dạng đủ", "Rẽ nhánh dạng thiếu", "Tuần tự", "Lặp"], 0, "Đáp án đúng: Rẽ nhánh dạng đủ.", "Vừa"], ["“Tưới từng luống rau đến khi hết” là cấu trúc nào?", ["Tuần tự", "Lặp", "Rẽ nhánh dạng thiếu", "Rẽ nhánh dạng đủ"], 1, "Đáp án đúng: Lặp.", "Vừa"], ["Cấu trúc lặp luôn có bước gì?", ["Hai đầu vào", "Ba hình thoi", "Kiểm tra điều kiện kết thúc", "Hình bình hành"], 2, "Đáp án đúng: Kiểm tra điều kiện kết thúc.", "Vừa"], ["Rẽ nhánh dạng thiếu: khi điều kiện sai thì sao?", ["Làm lại từ đầu", "Dừng máy", "Làm việc khác", "Không thực hiện việc đó"], 3, "Đáp án đúng: Không thực hiện việc đó.", "Vừa"], ["“Đọc lại sách cho đến khi hiểu bài” là cấu trúc nào?", ["Tuần tự", "Lặp", "Rẽ nhánh dạng thiếu", "Rẽ nhánh dạng đủ"], 1, "Đáp án đúng: Lặp.", "Thử thách"], ["“Nếu được 9 điểm trở lên thì khen, còn không thì động viên”. Điều kiện là gì?", ["Khen", "Động viên", "Điểm từ 9 trở lên", "Bài kiểm tra"], 2, "Đáp án đúng: Điểm từ 9 trở lên.", "Thử thách"]], "vd": {"type": "write", "title": "Vận dụng", "prompts": ["An nói: “Nếu chưa hiểu bài thì đọc lại sách một lần rồi làm bài tập.” Em có đồng ý không?"], "hint": ["Chưa đúng.", "Phải đọc lại sách <b>cho đến khi hiểu bài</b> rồi mới làm bài tập.", "Đó là cấu trúc <b>lặp</b>."]}}, "17": {"n": 17, "title": "Bài 17. Chương trình máy tính", "goals": ["Biết chương trình máy tính là gì.", "Chạy được chương trình Scratch đơn giản.", "Chuyển thuật toán thành chương trình."], "kd": {"type": "open", "title": "Trò chơi: Làm theo chỉ dẫn", "q": "<ul><li>Bạn A xem tranh, đưa ra chỉ dẫn.</li><li>Bạn B không nhìn tranh, vẽ theo chỉ dẫn.</li><li>So sánh hai bức tranh.</li></ul>", "a": []}, "cards": [["Suy nghĩ", "<p><b>Muốn máy tính thực hiện thuật toán, em phải chỉ dẫn bằng cách nào?</b></p><p><i>Trả lời:</i></p><ul><li>Máy tính không hiểu tiếng Việt hay sơ đồ khối.</li><li>Phải dùng <b>ngôn ngữ lập trình</b>.</li></ul>"], ["Chương trình máy tính", "<p>Chương trình là tập hợp các <b>lệnh</b> viết bằng <b>ngôn ngữ lập trình</b>, chỉ dẫn từng bước của thuật toán để máy tính thực hiện.</p><ul><li>Ngôn ngữ lập trình: Scratch, Python, C, Java…</li><li>Đầu vào → Xử lí → Đầu ra.</li></ul>"], ["Chương trình Scratch: Tổng hai số", "<div>\n<div><p>hỏi Nhập a và đợi<br>đặt a thành trả lời<br>hỏi Nhập b và đợi<br>đặt b thành trả lời<br>nói (Tổng là) kết hợp (a + b)</p></div>\n<div><h3>Chạy thử</h3><p>a = 12<br>b = 30<br><b>Tổng là 42</b></p></div>\n</div>", "wide"], ["Thuật toán và chương trình", "<ul><li>Nhập a, b → khối <b>hỏi và đợi</b>, <b>đặt</b>.</li><li>Tính tổng → khối <b>a + b</b>.</li><li>Thông báo → khối <b>nói</b>.</li></ul>"], ["Thực hành: Tạo chương trình tính tổng", "<ol><li>Tạo biến a, b</li><li>Ghép khối hỏi và đặt</li><li>Ghép khối nói a + b</li><li>Chạy thử, lưu bài</li></ol><p>💡 Lưu tên <b>TongHaiSo.sb3</b>.</p>"], ["Tiết 2 – Bài toán bán thiệp", "<ul><li>Bán thiệp lấy tiền mua sách tặng bạn vùng khó khăn.</li><li>a: số tiền bán được; b: tiền mua vật liệu.</li><li>Tính tiền lãi hoặc tiền lỗ.</li></ul>"], ["Phân tích bài toán", "<p><b>Đầu vào, đầu ra của bài toán là gì? Khi nào lãi, khi nào lỗ?</b></p><p><i>Trả lời:</i></p><ul><li>Đầu vào: a, b. Đầu ra: tiền lãi hoặc tiền lỗ.</li><li>Nếu a ≥ b thì lãi = a − b.</li><li>Còn không thì lỗ = b − a.</li></ul><p>💡 Dùng cấu trúc <b>rẽ nhánh dạng đủ</b> (Bài 16).</p>"], ["Chương trình Scratch: Bán thiệp", "<p>hỏi Số tiền bán được? và đợi → đặt a thành trả lời<br>hỏi Tiền mua vật liệu? và đợi → đặt b thành trả lời<br>nếu a &lt; b thì<br>&nbsp;&nbsp;&nbsp;nói (Tiền lỗ là) kết hợp (b − a)<br>nếu không thì<br>&nbsp;&nbsp;&nbsp;nói (Tiền lãi là) kết hợp (a − b)</p>", "wide"], ["Chạy thử hai trường hợp", "<ul><li>a = 50000, b = 30000 → <b>Tiền lãi là 20000</b>.</li><li>a = 20000, b = 30000 → <b>Tiền lỗ là 10000</b>.</li></ul>"], ["Ghi nhớ", "<ul><li>Chương trình là mô tả thuật toán để máy tính hiểu và thực hiện.</li><li>Viết bằng ngôn ngữ lập trình như Scratch.</li><li>Đầu vào → Xử lí → Đầu ra.</li></ul><p><b>Thuật toán viết ra – máy tính làm theo.</b></p>"]], "checks": [], "games": [{"type": "order", "title": "Xếp thứ tự: Chương trình tính tổng", "intro": "Nháy lần lượt các bước theo đúng thứ tự.", "steps": ["Tạo biến a, b", "Ghép khối hỏi và đặt", "Ghép khối nói a + b", "Chạy thử, lưu bài"]}], "ot": [["Chương trình máy tính là gì?", ["Tập hợp lệnh bằng ngôn ngữ lập trình", "Một bức tranh", "Một bảng tính", "Một trang web"], 0, "Đáp án đúng: Tập hợp lệnh bằng ngôn ngữ lập trình.", "Dễ"], ["Ngôn ngữ lập trình trực quan em đã học là gì?", ["Word", "Scratch", "Paint", "Excel"], 1, "Đáp án đúng: Scratch.", "Dễ"], ["Máy tính hiểu được loại ngôn ngữ nào?", ["Tiếng Việt thường ngày", "Sơ đồ vẽ tay", "Ngôn ngữ lập trình", "Tiếng huýt sáo"], 2, "Đáp án đúng: Ngôn ngữ lập trình.", "Dễ"], ["Trong Scratch, khối nào cho nhân vật nói?", ["hỏi … và đợi", "đặt … thành …", "… + …", "nói … trong 2 giây"], 3, "Đáp án đúng: nói … trong 2 giây.", "Dễ"], ["Khối nào dùng để nhập dữ liệu từ bàn phím?", ["hỏi … và đợi", "nói … trong 2 giây", "đi 10 bước", "chơi âm thanh"], 0, "Đáp án đúng: hỏi … và đợi.", "Vừa"], ["Khối “a + b” thuộc nhóm lệnh nào?", ["Chuyển động", "Các phép toán", "Âm thanh", "Sự kiện"], 1, "Đáp án đúng: Các phép toán.", "Vừa"], ["Muốn lưu câu trả lời vào biến a, dùng khối nào?", ["nói a", "hỏi a", "đặt a thành trả lời", "đổi a một lượng 1"], 2, "Đáp án đúng: đặt a thành trả lời.", "Vừa"], ["Chương trình nhận đầu vào, xử lí rồi đưa ra gì?", ["Đầu vào", "Bàn phím", "Lệnh hỏi", "Đầu ra"], 3, "Đáp án đúng: Đầu ra.", "Vừa"], ["a = 50000, b = 30000. Nếu a < b thì lỗ b − a, còn không thì lãi a − b. Kết quả?", ["Tiền lỗ là 20000", "Tiền lãi là 20000", "Tiền lãi là 80000", "Tiền lỗ là 80000"], 1, "a ≥ b nên lãi = 50000 − 30000 = 20000.", "Thử thách"], ["Chương trình tính lãi, lỗ khi bán thiệp dùng cấu trúc nào?", ["Chỉ tuần tự", "Chỉ lặp", "Rẽ nhánh dạng đủ", "Rẽ nhánh dạng thiếu"], 2, "Đáp án đúng: Rẽ nhánh dạng đủ.", "Thử thách"]], "vd": {"type": "write", "title": "Vận dụng: Điểm trung bình", "prompts": ["Nhập điểm Toán, Ngữ văn, Ngoại ngữ.", "Tính và nói điểm trung bình.", "Thử thách: nếu điểm trung bình ≥ 8 thì nói “Giỏi lắm!”."], "hint": []}}}};
+</script>
+<script type="text/javascript">
+var A = (function () {
+  "use strict";
+  var app = document.getElementById("app");
+  var barR = document.getElementById("barR");
+  var barT = document.getElementById("barT");
+  var MA_GV = "gvtin6";
+  var LET = ["A", "B", "C", "D", "E", "F"];
+  var D = DATA;
+  var P = null;      // tiến độ của máy
+  var V = {};        // trạng thái tạm của màn hình
+  var CUR = null;    // số bài đang học
+  var LS = null;     // dữ liệu bài đang học
+  var LP = null;     // tiến độ bài đang học
+
+  // ---------------- tiện ích ----------------
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function $(id) { return document.getElementById(id); }
+  function trim(s) { return String(s).replace(/^\s+|\s+$/g, ""); }
+  function store() { try { return window.localStorage || null; } catch (e) { return null; } }
+  function key(may) { return "hanhtrinh_tin6_may" + may; }
+  function save() { var ls = store(); if (ls && P) { try { ls.setItem(key(P.may), JSON.stringify(P)); } catch (e) { } } }
+  function load(may) { var ls = store(); if (!ls) { return null; } try { var t = ls.getItem(key(may)); return t ? JSON.parse(t) : null; } catch (e) { return null; } }
+  function shuffle(a) { var i, j, t; a = a.slice(0); for (i = a.length - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function seq(n) { var a = [], i; for (i = 0; i < n; i++) { a.push(i); } return a; }
+  function stars(n, max) { var s = '<span class="stars">', i; for (i = 0; i < max; i++) { s += i < n ? "★" : '<span class="off">★</span>'; } return s + "</span>"; }
+  function now() { var d = new Date(); function p(n) { return (n < 10 ? "0" : "") + n; } return p(d.getHours()) + ":" + p(d.getMinutes()) + " " + p(d.getDate()) + "/" + p(d.getMonth() + 1) + "/" + d.getFullYear(); }
+  function ghi(s) { P.log.push(now() + " – " + s); if (P.log.length > 300) { P.log.shift(); } save(); }
+  function tenHS() { var a = [], i; for (i = 0; i < 3; i++) { if (P.hs[i]) { a.push(P.hs[i]); } } return a.join(" – "); }
+  function saoOT(d) { return d >= 9 ? 3 : (d >= 7 ? 2 : (d >= 5 ? 1 : 0)); }
+  function lp(n) {
+    var L = D.lessons[n], x = P.L[n], i;
+    if (!x) { x = { kd: 0, kp: 0, g: [], ot: { best: 0, lan: 0, sai: [] }, vd: 0, vdText: "" }; P.L[n] = x; }
+    for (i = 0; i < L.games.length; i++) { if (x.g[i] === undefined) { x.g[i] = 0; } }
+    return x;
+  }
+  function maxSao(n) { return 1 + 1 + D.lessons[n].games.length + 3 + 1; }
+  function sao(n) { var x = lp(n), s = x.kd + x.kp + saoOT(x.ot.best) + x.vd, i; for (i = 0; i < D.lessons[n].games.length; i++) { s += x.g[i] ? 1 : 0; } return s; }
+  function tongAll() { var s = 0, m = 0, n; for (n = 1; n <= 17; n++) { s += sao(n); m += maxSao(n); } return [s, m]; }
+  function setBar() {
+    if (!P) { barR.innerHTML = ""; barT.innerHTML = '<span class="full">Hành trình Tin học 6</span><span class="short">Tin học 6</span>'; return; }
+    if (CUR) {
+      barT.innerHTML = '<span class="full">Hành trình Tin học 6 · ' + esc(LS.title) + '</span><span class="short">Bài ' + CUR + '</span>';
+      barR.innerHTML = '<span class="pill" onclick="A.home()">Trang chủ</span><span class="pill" onclick="A.map()">Bài ' + CUR + ' · ' + sao(CUR) + '/' + maxSao(CUR) + ' ★</span>';
+    } else {
+      var t = tongAll();
+      barT.innerHTML = '<span class="full">Hành trình Tin học 6</span><span class="short">Tin học 6</span>';
+      barR.innerHTML = '<span class="pill">Máy ' + esc(P.may) + ' · ' + t[0] + ' ★</span>';
+    }
+  }
+  function show(h) { app.innerHTML = h; setBar(); window.scrollTo(0, 0); }
+  function back() { return '<p class="center noprint"><button class="btn blue" onclick="A.map()">⟵ Về bản đồ bài học</button></p>'; }
+  function congrats(msg) { return '<div class="fb g center" style="font-size:28px">🎉 ' + msg + '</div>'; }
+  function lvBadge(lv) { var c = { "Dễ": "#1f9d55", "Vừa": "#e08a00", "Thử thách": "#5a3fb0" }[lv] || "#2f6fe0"; return '<span class="lv" style="background:' + c + '">' + lv + '</span>'; }
+
+  // ---------------- đăng nhập ----------------
+  function login(msg) {
+    P = null; CUR = null;
+    show('<div class="card"><h1>HÀNH TRÌNH TIN HỌC 6</h1><p class="sub"><b>17 bài · 6 chủ đề</b></p>' +
+      '<p class="sub">Mỗi bài có 5 trạm. Làm xong mỗi trạm được sao ★. Cố gắng gom thật nhiều sao nhé!</p></div>' +
+      '<div class="card"><div class="row"><label class="f" for="may">Số máy:</label><input class="txt" id="may" maxlength="3" style="width:90px"></div>' +
+      '<div class="row"><label class="f" for="h1">Học sinh 1:</label><input class="txt" id="h1" maxlength="40" style="width:460px"></div>' +
+      '<div class="row"><label class="f" for="h2">Học sinh 2:</label><input class="txt" id="h2" maxlength="40" style="width:460px"></div>' +
+      '<div class="row"><label class="f" for="h3">Học sinh 3:</label><input class="txt" id="h3" maxlength="40" style="width:460px"></div>' +
+      '<p class="note">Các bạn ngồi chung một máy thì nhập đủ tên. Nếu ít hơn, bỏ trống các ô còn lại.</p>' +
+      '<p class="err">' + (msg || "") + '</p><p class="center"><button class="btn" onclick="A.start()">VÀO HỌC</button></p></div>');
+  }
+  function start() {
+    var may = String($("may").value).replace(/[^0-9]/g, ""), hs = [trim($("h1").value), trim($("h2").value), trim($("h3").value)], i;
+    if (!may) { login("Em chưa nhập số máy."); return; }
+    if (!hs[0]) { login("Em chưa nhập tên Học sinh 1."); return; }
+    may = String(parseInt(may, 10));
+    P = load(may);
+    if (!P || !P.L) { P = { may: may, hs: hs, L: {}, log: [] }; } else { for (i = 0; i < 3; i++) { if (hs[i]) { P.hs[i] = hs[i]; } } }
+    ghi("Vào học: " + tenHS());
+    home();
+  }
+
+  // ---------------- trang chủ: 17 bài ----------------
+  function home() {
+    if (!P) { login(""); return; }
+    CUR = null; LS = null; LP = null;
+    var t = tongAll(), h = '<div class="card"><h2 style="text-align:center">Hành trình Tin học 6</h2><p class="sub">' + esc(tenHS()) + '</p>' +
+      '<div class="prog"><div style="width:' + Math.round(t[0] / t[1] * 100) + '%"></div></div><p class="sub">Đã có <b>' + t[0] + '/' + t[1] + '</b> sao ★</p></div>', c, k, n, s, m;
+    for (c = 0; c < D.chude.length; c++) {
+      h += '<h3 class="cd">' + esc(D.chude[c][0]) + '</h3><div class="center">';
+      for (k = 0; k < D.chude[c][1].length; k++) {
+        n = D.chude[c][1][k]; s = sao(n); m = maxSao(n);
+        h += '<div class="st bt' + (s >= m ? ' done' : '') + '" onclick="A.open(' + n + ')"><span class="num">' + n + '</span>' +
+          '<div class="nm">' + esc(D.lessons[n].title.replace(/^Bài \d+\.\s*/, "")) + '</div>' +
+          '<div class="prog small"><div style="width:' + Math.round(s / m * 100) + '%"></div></div><div class="ds">' + s + '/' + m + ' ★</div></div>';
+      }
+      h += '</div>';
+    }
+    h += '<div class="card noprint" style="margin-top:18px"><b>Dành cho giáo viên:</b> Mã <input class="txt" id="ma" type="password" style="width:140px"> ' +
+      '<button class="btn blue small" onclick="A.gv()">Xem tiến độ</button> <span class="err" id="merr"></span>' +
+      ' <button class="btn gray small" style="float:right" onclick="A.login()">Đổi máy / đổi tên</button></div>';
+    show(h);
+  }
+  function open(n) { CUR = n; LS = D.lessons[n]; LP = lp(n); map(); }
+
+  // ---------------- bản đồ một bài ----------------
+  function map() {
+    if (!P) { login(""); return; }
+    if (!CUR) { home(); return; }
+    var gS = 0, i;
+    for (i = 0; i < LS.games.length; i++) { gS += LP.g[i] ? 1 : 0; }
+    var ST = [
+      ["kd", "Khởi động", LS.kd.title, LP.kd, 1],
+      ["kp", "Khám phá", LS.cards.length + " thẻ kiến thức" + (LS.checks.length ? " + " + LS.checks.length + " câu kiểm tra nhanh" : ""), LP.kp, 1],
+      ["th", "Thực hành", LS.games.length + " trò chơi", gS, LS.games.length],
+      ["ot", "Ôn tập", "10 câu trắc nghiệm: dễ – vừa – thử thách", saoOT(LP.ot.best), 3],
+      ["vd", "Vận dụng", LS.vd.title.replace(/^Vận dụng:?\s*/, "") || "Vận dụng", LP.vd, 1]
+    ];
+    var h = '<div class="card"><h2 style="text-align:center">' + esc(LS.title) + '</h2>' +
+      '<p class="note">Sau bài này em sẽ: ' + esc(LS.goals.join(" ")) + '</p>' +
+      '<div class="prog"><div style="width:' + Math.round(sao(CUR) / maxSao(CUR) * 100) + '%"></div></div><p class="sub">Đã có <b>' + sao(CUR) + '/' + maxSao(CUR) + '</b> sao ★</p></div><div class="center">';
+    for (i = 0; i < ST.length; i++) {
+      h += '<div class="st' + (ST[i][3] >= ST[i][4] ? ' done' : '') + '" onclick="A.go(\'' + ST[i][0] + '\')"><span class="num">' + (i + 1) + '</span>' +
+        '<div class="nm">' + ST[i][1] + '</div><div class="ds">' + esc(ST[i][2]) + '</div>' + stars(ST[i][3], ST[i][4]) + '</div>';
+    }
+    h += '</div>';
+    if (sao(CUR) >= maxSao(CUR)) { h += congrats('Tuyệt vời! Các em đã hoàn thành xuất sắc ' + esc(LS.title.split(".")[0]) + '.'); }
+    h += '<p class="center noprint">' + (CUR > 1 ? '<button class="btn gray" onclick="A.open(' + (CUR - 1) + ')">⟵ Bài ' + (CUR - 1) + '</button>' : '') +
+      ' <button class="btn blue" onclick="A.home()">Trang chủ</button> ' +
+      (CUR < 17 ? '<button class="btn gray" onclick="A.open(' + (CUR + 1) + ')">Bài ' + (CUR + 1) + ' ⟶</button>' : '') + '</p>';
+    show(h);
+  }
+  function go(s) {
+    if (s === "kd") { kd(); } else if (s === "kp") { kp(); } else if (s === "th") { th(); } else if (s === "ot") { otStart(); }
+    else if (LS.vd.type === "vd8") { vd8(); } else { vdw(); }
+  }
+
+  // ---------------- 1. KHỞI ĐỘNG ----------------
+  function kd() { V = { i: 0, ok: false, chon: undefined, open: false }; kdShow(); }
+  function kdShow() {
+    var K = LS.kd, h = '<div class="card"><h2>Trạm 1 · Khởi động</h2><h3>' + esc(K.title) + '</h3>', j, q, cls;
+    if (K.type === "open") {
+      h += '<div style="font-size:26px">' + K.q + '</div>';
+      if (K.a.length) {
+        if (V.open) { h += '<div class="fb g"><b>Gợi ý:</b><ul>'; for (j = 0; j < K.a.length; j++) { h += '<li>' + K.a[j] + '</li>'; } h += '</ul></div>'; }
+        else { h += '<p class="center"><button class="btn orange" onclick="A.kdOpen()">Em suy nghĩ xong rồi – Xem gợi ý</button></p>'; }
+      }
+      if (V.open || !K.a.length) {
+        if (V.ok) { h += congrats('Khởi động xong! Cùng sang trạm Khám phá nhé.'); }
+        else { h += '<p class="center"><button class="btn green" onclick="A.kdDone()">✔ Em đã trao đổi xong</button></p>'; }
+      }
+    } else {
+      q = K.items[V.i];
+      h += '<p><b>Câu ' + (V.i + 1) + '/' + K.items.length + '.</b> ' + esc(q.q) + '</p>';
+      for (j = 0; j < q.o.length; j++) {
+        cls = "opt";
+        if (V.chon !== undefined) { if (j === q.a && V.chon === q.a) { cls += " right"; } else if (j === V.chon) { cls += " wrong"; } }
+        h += '<div class="' + cls + '" onclick="A.kdPick(' + j + ')"><span class="L">' + LET[j] + '</span>' + esc(q.o[j]) + '</div>';
+      }
+      if (V.chon !== undefined) {
+        if (V.chon === q.a) {
+          h += '<div class="fb g">' + esc(q.fb) + '</div>';
+          if (V.i < K.items.length - 1) { h += '<p class="center"><button class="btn" onclick="A.kdNext()">Câu tiếp ⟶</button></p>'; }
+        } else { h += '<div class="fb r">Chưa đúng. Em suy nghĩ rồi chọn lại nhé!</div>'; }
+      }
+      if (V.ok) { h += congrats('Khởi động xong! Cùng sang trạm Khám phá nhé.'); }
+    }
+    show(h + '</div>' + back());
+  }
+  function kdOpen() { V.open = true; kdShow(); }
+  function kdDone() { V.ok = true; if (!LP.kd) { LP.kd = 1; ghi("Bài " + CUR + " – Hoàn thành Khởi động"); } kdShow(); }
+  function kdPick(j) {
+    if (V.ok) { return; }
+    V.chon = j;
+    if (j === LS.kd.items[V.i].a && V.i === LS.kd.items.length - 1) { V.ok = true; if (!LP.kd) { LP.kd = 1; ghi("Bài " + CUR + " – Hoàn thành Khởi động"); } }
+    kdShow();
+  }
+  function kdNext() { V.i++; V.chon = undefined; kdShow(); }
+
+  // ---------------- 2. KHÁM PHÁ ----------------
+  function kp() { V = { open: {}, ck: {}, val: {} }; kpShow(); }
+  function kpShow() {
+    var C = LS.cards, h = '<div class="card"><h2>Trạm 2 · Khám phá</h2><p>Nháy vào từng thẻ để mở. Mở hết ' + C.length + ' thẻ' +
+      (LS.checks.length ? ' rồi làm ' + LS.checks.length + ' câu kiểm tra nhanh ở cuối trang.' : ' để hoàn thành trạm.') + '</p></div><div class="center">', i, n = 0, j, k, c, cls;
+    for (i = 0; i < C.length; i++) {
+      var w = C[i][2] === "wide" ? " wide" : "";
+      if (V.open[i]) { n++; h += '<div class="kc open' + w + '" style="text-align:left"><div class="tt">' + C[i][0] + '</div><div>' + C[i][1] + '</div></div>'; }
+      else { h += '<div class="kc' + w + '" onclick="A.kpOpen(' + i + ')"><div class="tt">' + C[i][0] + '</div><div class="hint">Nháy để xem</div></div>'; }
+    }
+    h += '</div>';
+    if (n === C.length && LS.checks.length) {
+      h += '<div class="card">';
+      for (k = 0; k < LS.checks.length; k++) {
+        c = LS.checks[k];
+        h += '<h3>Kiểm tra nhanh ' + (k + 1) + '</h3><p>' + c.q + '</p>';
+        if (c.type === "input") {
+          for (j = 0; j < c.fields.length; j++) {
+            h += '<div class="row"><label class="f">' + esc(c.fields[j][0]) + ':</label><input class="txt" id="ck' + k + '_' + j + '" style="width:300px" value="' + esc((V.val[k] || [])[j] || "") + '"></div>';
+          }
+          h += '<button class="btn blue small" onclick="A.kpInput(' + k + ')">Kiểm tra</button> ';
+          if (V.ck[k] === true) { h += '<span class="ok">✔ Đúng rồi!</span>'; } else if (V.ck[k] === false) { h += '<span class="err">Chưa đúng. ' + esc(c.fb) + '</span>'; }
+        } else {
+          var multi = c.a.length > 1, sel = V.val[k] || [];
+          if (multi) { h += '<p class="note">(Chọn tất cả phương án đúng rồi nháy Kiểm tra)</p>'; }
+          for (j = 0; j < c.o.length; j++) {
+            cls = "opt";
+            if (V.ck[k] !== undefined && !multi) { if (c.a.indexOf(j) >= 0 && V.ck[k] === true) { cls += " right"; } else if (sel.indexOf(j) >= 0 && V.ck[k] === false) { cls += " wrong"; } }
+            if (multi && sel.indexOf(j) >= 0) { cls += " pick"; }
+            h += '<div class="' + cls + '" onclick="A.kpPick(' + k + ',' + j + ')"><span class="L">' + LET[j] + '</span>' + esc(c.o[j]) + '</div>';
+          }
+          if (multi) { h += '<button class="btn blue small" onclick="A.kpMulti(' + k + ')">Kiểm tra</button>'; }
+          if (V.ck[k] === true) { h += '<div class="fb g">✔ Đúng rồi! ' + esc(c.fb) + '</div>'; } else if (V.ck[k] === false) { h += '<div class="fb r">Chưa đúng. Em đọc lại các thẻ rồi chọn lại nhé.</div>'; }
+        }
+      }
+      h += '</div>';
+    }
+    if (kpXong()) { h += congrats('Hoàn thành trạm Khám phá!'); }
+    show(h + back());
+  }
+  function kpXong() {
+    var i; for (i = 0; i < LS.cards.length; i++) { if (!V.open[i]) { return false; } }
+    for (i = 0; i < LS.checks.length; i++) { if (V.ck[i] !== true) { return false; } }
+    return true;
+  }
+  function kpMark() { if (kpXong() && !LP.kp) { LP.kp = 1; ghi("Bài " + CUR + " – Hoàn thành Khám phá"); } }
+  function kpKeep() { var k, j, el; for (k = 0; k < LS.checks.length; k++) { if (LS.checks[k].type === "input") { V.val[k] = []; for (j = 0; j < LS.checks[k].fields.length; j++) { el = $("ck" + k + "_" + j); V.val[k][j] = el ? el.value : ""; } } } }
+  function kpOpen(i) { V.open[i] = true; kpMark(); kpShow(); }
+  function kpInput(k) {
+    kpKeep();
+    var c = LS.checks[k], ok = true, j, v;
+    for (j = 0; j < c.fields.length; j++) { v = trim(V.val[k][j]).toLowerCase(); if (c.fields[j][1].indexOf(v) < 0) { ok = false; } }
+    V.ck[k] = ok; kpMark(); kpShow();
+  }
+  function kpPick(k, j) {
+    kpKeep();
+    var c = LS.checks[k];
+    if (V.ck[k] === true) { return; }
+    if (c.a.length > 1) {
+      var s = V.val[k] || [], p = s.indexOf(j);
+      if (p >= 0) { s.splice(p, 1); } else { s.push(j); }
+      V.val[k] = s; V.ck[k] = undefined;
+    } else { V.val[k] = [j]; V.ck[k] = (c.a[0] === j); }
+    kpMark(); kpShow();
+  }
+  function kpMulti(k) {
+    kpKeep();
+    var c = LS.checks[k], s = (V.val[k] || []).slice(0).sort(), a = c.a.slice(0).sort();
+    V.ck[k] = s.join(",") === a.join(","); kpMark(); kpShow();
+  }
+
+  // ---------------- 3. THỰC HÀNH ----------------
+  function th() {
+    var h = '<div class="card"><h2>Trạm 3 · Thực hành</h2><p>Chơi đủ ' + LS.games.length + ' trò để nhận ' + LS.games.length + ' sao.</p></div><div class="center">', i, g;
+    for (i = 0; i < LS.games.length; i++) {
+      g = LS.games[i];
+      h += '<div class="st' + (LP.g[i] ? ' done' : '') + '" onclick="A.game(' + i + ')"><div class="nm">' + esc(g.title) + '</div><div class="ds">' + esc(g.intro) + '</div>' + stars(LP.g[i] ? 1 : 0, 1) + '</div>';
+    }
+    show(h + '</div>' + back());
+  }
+  var GI = 0;
+  function gameDone(ten) { if (!LP.g[GI]) { LP.g[GI] = 1; ghi("Bài " + CUR + " – Hoàn thành trò " + ten); } }
+  function backTH() { return '<p class="center"><button class="btn blue" onclick="A.th()">⟵ Về Thực hành</button></p>'; }
+  function game(i) {
+    GI = i; var g = LS.games[i];
+    if (g.type === "sort") { sortStart(); } else if (g.type === "order") { orderStart(); } else if (g.type === "input") { inStart(); }
+    else if (g.type === "mail") { thB(); } else if (g.type === "spam") { thC(); } else if (g.type === "oc") { thD(); }
+  }
+  // phân loại
+  function sortStart() { V = { order: shuffle(seq(LS.games[GI].items.length)), placed: {}, sel: -1, msg: "" }; sortShow(); }
+  function sortShow() {
+    var G = LS.games[GI], h = '<div class="card"><h2>' + esc(G.title) + '</h2><p>' + esc(G.intro) + '</p><p class="note">Nháy chọn một thẻ, rồi nháy vào giỏ đúng của thẻ đó.</p><div class="center">', i, k, b, left = 0;
+    for (i = 0; i < V.order.length; i++) {
+      k = V.order[i];
+      if (!V.placed[k]) { left++; h += '<span class="chip' + (V.sel === k ? ' sel' : '') + '" onclick="A.sortSel(' + k + ')">' + esc(G.items[k][0]) + '</span>'; }
+    }
+    h += '</div><p class="center ' + (V.msg.charAt(0) === "✔" ? "ok" : "err") + '">' + V.msg + '</p><div class="center">';
+    for (b = 0; b < G.bins.length; b++) {
+      h += '<div class="bin b' + G.bins.length + '" onclick="A.sortBin(' + b + ')"><div class="bt">' + esc(G.bins[b]) + '</div>';
+      for (k = 0; k < G.items.length; k++) { if (V.placed[k] && G.items[k][1] === b) { h += '<span class="chip">' + esc(G.items[k][0]) + '</span>'; } }
+      h += '</div>';
+    }
+    h += '</div>';
+    if (left === 0) { h += congrats('Xếp đúng hết! Giỏi lắm!'); }
+    show(h + '</div>' + backTH());
+  }
+  function sortSel(k) { V.sel = k; V.msg = ""; sortShow(); }
+  function sortBin(b) {
+    var G = LS.games[GI];
+    if (V.sel < 0) { V.msg = "Em hãy nháy chọn một thẻ trước."; sortShow(); return; }
+    if (G.items[V.sel][1] === b) {
+      V.placed[V.sel] = true; V.msg = "✔ Đúng rồi!"; V.sel = -1;
+      var all = true, k; for (k = 0; k < G.items.length; k++) { if (!V.placed[k]) { all = false; } }
+      if (all) { gameDone(G.title); }
+    } else { V.msg = "Chưa đúng, thẻ này thuộc giỏ khác. Thử lại nhé!"; }
+    sortShow();
+  }
+  // xếp thứ tự
+  function orderStart() {
+    var n = LS.games[GI].steps.length, o = shuffle(seq(n)), t = 0;
+    while (o.join() === seq(n).join() && t < 5) { o = shuffle(seq(n)); t++; }
+    V = { order: o, done: [], msg: "" }; orderShow();
+  }
+  function orderShow() {
+    var G = LS.games[GI], h = '<div class="card"><h2>' + esc(G.title) + '</h2><p>' + esc(G.intro) + '</p>', i, k;
+    h += '<h3>Các bước (đang bị xáo trộn):</h3><div>';
+    for (i = 0; i < V.order.length; i++) { k = V.order[i]; if (V.done.indexOf(k) < 0) { h += '<div class="opt" onclick="A.orderPick(' + k + ')">' + esc(G.steps[k]) + '</div>'; } }
+    h += '</div><p class="' + (V.msg.charAt(0) === "✔" ? "ok" : "err") + '">' + V.msg + '</p><h3>Thứ tự của em:</h3><div>';
+    for (i = 0; i < V.done.length; i++) { h += '<div class="opt right"><span class="L">' + (i + 1) + '</span>' + esc(G.steps[V.done[i]]) + '</div>'; }
+    h += '</div>';
+    if (V.done.length === G.steps.length) { h += congrats('Đúng thứ tự rồi! Tuyệt vời!'); }
+    show(h + '</div>' + backTH());
+  }
+  function orderPick(k) {
+    var G = LS.games[GI];
+    if (k === V.done.length) { V.done.push(k); V.msg = "✔ Đúng!"; if (V.done.length === G.steps.length) { gameDone(G.title); } }
+    else { V.msg = "Chưa đúng. Bước này chưa đến lượt, em nghĩ xem bước nào làm trước?"; }
+    orderShow();
+  }
+  // điền kết quả
+  function inStart() { V = { val: [], ok: [] }; inShow(); }
+  function inShow() {
+    var G = LS.games[GI], h = '<div class="card"><h2>' + esc(G.title) + '</h2><p>' + esc(G.intro) + '</p>', i, all = true;
+    for (i = 0; i < G.items.length; i++) {
+      h += '<div class="row"><b>' + (i + 1) + '.</b> ' + esc(G.items[i][0]) + '<br>';
+      if (V.ok[i]) { h += '<span class="ok">✔ ' + esc(G.items[i][1][0]) + '</span>'; }
+      else { all = false; h += '<input class="txt" id="in' + i + '" style="width:200px" value="' + esc(V.val[i] || "") + '">' + (V.val[i] ? ' <span class="err">Chưa đúng, tính lại nhé.</span>' : ''); }
+      h += '</div>';
+    }
+    h += '<p class="center"><button class="btn" onclick="A.inCheck()">Kiểm tra</button></p>';
+    if (all) { h += congrats('Tính đúng hết! Giỏi lắm!'); }
+    show(h + '</div>' + backTH());
+  }
+  function inCheck() {
+    var G = LS.games[GI], i, el, all = true;
+    for (i = 0; i < G.items.length; i++) {
+      el = $("in" + i);
+      if (el) { V.val[i] = el.value; if (G.items[i][1].indexOf(String(el.value).replace(/[^0-9a-zA-Z]/g, "")) >= 0) { V.ok[i] = true; } }
+      if (!V.ok[i]) { all = false; }
+    }
+    if (all) { gameDone(G.title); }
+    inShow();
+  }
+
+  // ======== Trò chơi riêng của Bài 8 ========
+  var TK = { u: "an.tap@hopthutap.vn", p: "Tin6@2026" };
+  var TASK = [
+    "Bước 1: Đăng nhập: gõ tên đăng nhập <b>an.tap@hopthutap.vn</b>, mật khẩu <b>Tin6@2026</b>, rồi nháy <b>Tiếp theo</b>.",
+    "Bước 2: Nháy chuột vào tên người gửi (<b>Cô Hạnh</b>) hoặc tiêu đề thư để mở thư.",
+    "Bước 3: Nháy nút <b>Trả lời</b> để trả lời cô.",
+    "Bước 4: Gõ nội dung trả lời, nháy <b>Đính kèm</b> chọn tệp <b>anh_vuon_rau.jpg</b>, rồi nháy <b>Gửi</b>.",
+    "Bước 5: Nháy <b>Soạn thư</b>, nhập địa chỉ người nhận <b>binh.tap@hopthutap.vn</b>, tiêu đề “Hỏi bài”, nội dung hỏi bạn một bài tập, rồi nháy <b>Gửi</b>.",
+    "Bước 6: Nháy nút <b>Đăng xuất</b> để ra khỏi hộp thư (tránh bị người khác sử dụng)."
+  ];
+  function thB() { V = { step: 0, view: "login", msg: "", sent: [], att: "", read: false }; thBShow(); }
+  function thBShow() {
+    var h = '<div class="card"><h2>Hộp thư tập luyện</h2><p class="note">Đây là hộp thư giả lập để tập thao tác, không gửi thư thật.</p>' +
+      '<div class="prog"><div style="width:' + Math.round(V.step / 6 * 100) + '%"></div></div>' +
+      (V.step < 6 ? '<div class="task">📌 ' + TASK[V.step] + '</div>' : '') +
+      (V.msg ? '<p class="' + (V.msg.charAt(0) === "✔" ? "ok" : "err") + '">' + V.msg + '</p>' : '') + '<div class="mail">';
+    if (V.view === "login") {
+      h += '<div class="top">Hộp thư tập luyện · Đăng nhập</div><div style="padding:20px">' +
+        '<div class="row"><label class="f">Tên đăng nhập:</label><input class="txt" id="lu" style="width:360px"></div>' +
+        '<div class="row"><label class="f">Mật khẩu:</label><input class="txt" id="lp" type="password" style="width:360px" onkeyup="if((event.keyCode||event.which)===13){A.thBLogin();}"></div>' +
+        '<button class="btn" onclick="A.thBLogin()">Tiếp theo</button> <span class="note">(hoặc nhấn Enter)</span></div>';
+    } else if (V.view === "out") {
+      h += '<div class="top">Hộp thư tập luyện</div><div style="padding:20px" class="center">Em đã đăng xuất an toàn.</div>';
+    } else {
+      h += '<div class="top">📧 Hộp thư của An<span class="r"><button class="btn gray small" onclick="A.thBAct(\'logout\')">Đăng xuất</button></span></div>' +
+        '<div class="side"><button class="btn small" onclick="A.thBAct(\'compose\')">✏️ Soạn thư</button><br><br>' +
+        '<div class="mrow" onclick="A.thBAct(\'inbox\')">📥 Hộp thư đến</div><div class="mrow" onclick="A.thBAct(\'sentbox\')">📤 Thư đã gửi (' + V.sent.length + ')</div></div><div class="main">';
+      if (V.view === "inbox") {
+        h += '<div class="mrow' + (V.read ? '' : ' unread') + '" onclick="A.thBAct(\'open\')">Cô Hạnh — Nộp ảnh vườn rau của em</div>' +
+          '<div class="mrow" onclick="A.thBAct(\'open2\')">Thư viện trường — Sách mới tháng 12</div>';
+      } else if (V.view === "read") {
+        h += '<p><b>Từ:</b> co.hanh@hopthutap.vn<br><b>Tiêu đề:</b> Nộp ảnh vườn rau của em</p><p>Chào em An,<br>Em gửi cho cô ảnh vườn rau nhà em để làm bài trình bày nhé.<br>Cô Hạnh.</p>' +
+          '<button class="btn blue small" onclick="A.thBAct(\'reply\')">↩ Trả lời</button> <button class="btn gray small" onclick="A.thBAct(\'fwd\')">↪ Chuyển tiếp</button> <button class="btn gray small" onclick="A.thBAct(\'inbox\')">Quay lại</button>';
+      } else if (V.view === "read2") {
+        h += '<p><b>Từ:</b> thuvien@hopthutap.vn<br><b>Tiêu đề:</b> Sách mới tháng 12</p><p>Thư viện có sách mới về trồng rau sạch. Mời các em đến mượn.</p><button class="btn gray small" onclick="A.thBAct(\'inbox\')">Quay lại</button>';
+      } else if (V.view === "compose") {
+        h += '<div class="row"><label class="f">Người nhận:</label><input class="txt" id="cto" style="width:420px" value="' + esc(V.cto || "") + '"></div>' +
+          '<div class="row"><label class="f">Tiêu đề (Chủ đề):</label><input class="txt" id="csub" style="width:420px" value="' + esc(V.csub || "") + '"></div>' +
+          '<div class="row"><b>Nội dung:</b><br><textarea class="txt" id="cbody">' + esc(V.cbody || "") + '</textarea></div>' +
+          '<div class="row"><button class="btn gray small" onclick="A.thBAct(\'attach\')">📎 Đính kèm</button> ' + (V.att ? '<span class="att">📎 ' + esc(V.att) + '</span>' : '') + '</div>';
+        if (V.pick) {
+          var F = ["bai_hat.mp3", "anh_vuon_rau.jpg", "bai_tap_toan.docx"], i;
+          h += '<div class="task">Chọn tệp trong máy: ';
+          for (i = 0; i < F.length; i++) { h += '<span class="file" onclick="A.thBFile(\'' + F[i] + '\')">' + F[i] + '</span>'; }
+          h += '</div>';
+        }
+        h += '<button class="btn" onclick="A.thBAct(\'send\')">Gửi ➤</button>';
+      } else if (V.view === "sentbox") {
+        if (!V.sent.length) { h += '<p class="note">Chưa có thư đã gửi.</p>'; }
+        var s; for (s = 0; s < V.sent.length; s++) { h += '<div class="mrow">Đến: ' + esc(V.sent[s].to) + ' — ' + esc(V.sent[s].sub) + (V.sent[s].att ? ' 📎' : '') + '</div>'; }
+      }
+      h += '</div><div class="clr"></div>';
+    }
+    h += '</div>';
+    if (V.step >= 6) { h += congrats('Em đã biết đăng nhập, đọc thư, trả lời, đính kèm tệp, soạn thư mới và đăng xuất!'); }
+    show(h + '</div><p class="center"><button class="btn blue" onclick="A.th()">⟵ Về Thực hành</button></p>');
+  }
+  function keepCompose() { if ($("cto")) { V.cto = $("cto").value; V.csub = $("csub").value; V.cbody = $("cbody").value; } }
+  function thBLogin() {
+    var u = trim($("lu").value).toLowerCase(), p = $("lp").value;
+    if (u.indexOf("@") < 0) { V.msg = "Tên đăng nhập ở đây là cả địa chỉ thư, phải có kí tự @."; }
+    else if (u !== TK.u || p !== TK.p) { V.msg = "Sai địa chỉ hoặc mật khẩu. Chú ý chữ hoa, chữ thường trong mật khẩu."; }
+    else { V.msg = "✔ Đăng nhập thành công!"; V.view = "inbox"; V.step = 1; }
+    thBShow();
+  }
+  function hint() { V.msg = "Chưa đúng bước. Em đọc lại nhiệm vụ trong khung màu cam nhé."; }
+  function thBAct(a) {
+    keepCompose(); V.msg = "";
+    if (a === "logout") {
+      if (V.step === 5) { V.step = 6; V.view = "out"; V.msg = "✔ Đã đăng xuất!"; gameDone("Hộp thư tập luyện"); }
+      else { hint(); }
+    } else if (a === "inbox") { V.view = "inbox"; }
+    else if (a === "sentbox") { V.view = "sentbox"; }
+    else if (a === "open") { V.view = "read"; V.read = true; if (V.step === 1) { V.step = 2; V.msg = "✔ Em đã mở thư của cô."; } }
+    else if (a === "open2") { V.view = "read2"; }
+    else if (a === "fwd") { V.msg = "Chuyển tiếp là gửi thư này cho người khác. Ở đây em cần trả lời cô."; }
+    else if (a === "reply") {
+      if (V.step === 2) { V.step = 3; V.view = "compose"; V.mode = "reply"; V.cto = "co.hanh@hopthutap.vn"; V.csub = "Trả lời: Nộp ảnh vườn rau của em"; V.cbody = ""; V.att = ""; V.pick = false; V.msg = "✔ Người nhận và tiêu đề đã tự điền sẵn."; }
+      else { hint(); }
+    } else if (a === "compose") {
+      if (V.step === 4) { V.view = "compose"; V.mode = "new"; V.cto = ""; V.csub = ""; V.cbody = ""; V.att = ""; V.pick = false; }
+      else { hint(); }
+    } else if (a === "attach") { V.pick = true; }
+    else if (a === "send") { thBSend(); return; }
+    thBShow();
+  }
+  function thBFile(f) { keepCompose(); V.att = f; V.pick = false; V.msg = ""; thBShow(); }
+  function thBSend() {
+    var to = trim(V.cto).toLowerCase(), body = trim(V.cbody);
+    if (to.indexOf("@") < 0) { V.msg = "Địa chỉ người nhận thiếu kí tự @, thư không gửi được!"; thBShow(); return; }
+    if (V.mode === "reply") {
+      if (!body) { V.msg = "Em chưa gõ nội dung trả lời."; }
+      else if (V.att !== "anh_vuon_rau.jpg") { V.msg = V.att ? "Tệp đính kèm chưa đúng. Cô cần ảnh vườn rau." : "Em chưa đính kèm ảnh vườn rau."; }
+      else { V.sent.push({ to: to, sub: V.csub, att: V.att }); V.step = 4; V.view = "inbox"; V.msg = "✔ Đã gửi thư trả lời kèm ảnh cho cô!"; }
+    } else {
+      if (to !== "binh.tap@hopthutap.vn") { V.msg = "Địa chỉ của Bình chưa đúng. Hãy gõ: binh.tap@hopthutap.vn"; }
+      else if (!trim(V.csub)) { V.msg = "Em chưa gõ tiêu đề thư."; }
+      else if (!body) { V.msg = "Em chưa gõ nội dung thư."; }
+      else { V.sent.push({ to: to, sub: V.csub, att: V.att }); V.step = 5; V.view = "sentbox"; V.msg = "✔ Đã gửi thư cho Bình!"; }
+    }
+    thBShow();
+  }
+
+  var THC = [
+    { f: "dautu@loinhuan-cao.biz", s: "Cơ hội đầu tư kiếm được nhiều tiền hơn", a: 1, g: "Hứa hẹn kiếm nhiều tiền từ người lạ: thư rác, có thể lừa đảo." },
+    { f: "Thầy dạy Tin học <thay.tin@hopthutap.vn>", s: "Danh sách học sinh tham gia thi học sinh giỏi môn Tin học", a: 0, g: "Thư của thầy cô, nội dung học tập: thư bình thường." },
+    { f: "quatang@mienphi-ngay.net", s: "Quà tặng miễn phí, hãy nháy chuột nhanh", a: 1, g: "Dụ nháy chuột vào đường link lạ: thư rác." },
+    { f: "trungthuong@dulich-free.com", s: "Bạn đã trúng một chuyến đi miễn phí đến Mĩ", a: 1, g: "Trúng thưởng bất ngờ từ người lạ: thư rác, lừa đảo." },
+    { f: "Lớp trưởng 6A <loptruong6a@hopthutap.vn>", s: "Ảnh tập thể lớp 6A ngày khai trường", a: 0, g: "Thư của bạn cùng lớp: thư bình thường." },
+    { f: "khuyenmai@giare-24h.shop", s: "Khuyến mãi, ưu đãi giá rẻ cho bạn", a: 1, g: "Thư quảng cáo gửi hàng loạt: thư rác." },
+    { f: "Người lạ <xyz123@mail-la.net>", s: "Trò chơi hay lắm!!! (kèm tệp game_hay.exe)", a: 1, g: "Tệp đính kèm của người lạ có thể chứa virus máy tính. Không mở!" },
+    { f: "baomat@hopthu-canhbao.net", s: "Tài khoản sắp bị khoá, hãy gửi mật khẩu cho chúng tôi", a: 1, g: "Thư giả mạo để lấy mật khẩu. Không bao giờ gửi mật khẩu qua thư." }
+  ];
+  function thC() { V = { ans: {} }; thCShow(); }
+  function thCShow() {
+    var h = '<div class="card"><h2>Thư nào là thư rác?</h2><p>Em hãy xác định xem thư nào có thể là <b>thư rác</b> (Vận dụng 1, SGK). Với mỗi thư, chọn <b>Thư bình thường</b> hoặc <b>Thư rác</b>.</p>', i, e, a, n = 0;
+    for (i = 0; i < THC.length; i++) {
+      e = THC[i]; a = V.ans[i];
+      if (a === THC[i].a) { n++; }
+      h += '<div class="em' + (a === undefined ? '' : (a === e.a ? ' g' : ' r')) + '"><div class="from">Từ: ' + esc(e.f) + '</div>Tiêu đề: <b>' + esc(e.s) + '</b>';
+      if (a === e.a) { h += '<div class="ok">✔ ' + (e.a ? 'Thư rác – không mở, xoá thư, báo người lớn. ' : 'Thư bình thường. ') + esc(e.g) + '</div>'; }
+      else {
+        h += '<button class="btn green small" onclick="A.thCPick(' + i + ',0)">✅ Thư bình thường</button> <button class="btn small" onclick="A.thCPick(' + i + ',1)">⛔ Thư rác</button>';
+        if (a !== undefined) { h += ' <span class="err">Chưa đúng, em xem kĩ người gửi và tiêu đề thư.</span>'; }
+      }
+      h += '</div>';
+    }
+    if (n === THC.length) { h += congrats('Giỏi lắm! Em đã nhận ra hết các thư rác, thư giả mạo.'); }
+    show(h + '</div><p class="center"><button class="btn blue" onclick="A.th()">⟵ Về Thực hành</button></p>');
+  }
+  function thCPick(i, v) {
+    V.ans[i] = v;
+    var n = 0, k; for (k = 0; k < THC.length; k++) { if (V.ans[k] === THC[k].a) { n++; } }
+    if (n === THC.length) { gameDone("Thư rác"); }
+    thCShow();
+  }
+
+  var OC = [
+    ["Để có hộp thư điện tử người sử dụng cần đăng kí (?) thư điện tử với nhà cung cấp dịch vụ thư điện tử.", "TAIKHOAN", 4, [3]],
+    ["Để bảo mật cho tài khoản thư thì người sử dụng cần đặt (?).", "MATKHAU", 0, [0]],
+    ["Khi gửi thư, ta cần ghi rõ địa chỉ của (?).", "NGUOINHAN", 2, [2]],
+    ["Muốn vào hộp thư thì người sử dụng cần (?).", "DANGNHAP", 4, [1]],
+    ["Mỗi hộp thư điện tử được gắn với một (?).", "DIACHI", 3, [0]],
+    ["Nháy nút 📎 (Đính kèm) nếu có gửi kèm (?).", "TEP", 3, [2]],
+    ["Nháy nút (?) để ra khỏi hộp thư điện tử.", "DANGXUAT", 2, [7]],
+    ["Sau khi tạo tài khoản, người sử dụng sẽ có một (?).", "HOPTHU", 1, [0]],
+    ["Nháy nút (?) để thư được chuyển đi.", "GUI", 3, [0]]
+  ];
+  var OC_COT = 4, OC_W = 12;
+  function thD() { V = { v: [], ok: [], msg: "" }; thDShow(); }
+  function ocNorm(t) { return String(t).toUpperCase().replace(/[^A-Z]/g, ""); }
+  function thDShow() {
+    var h = '<div class="card"><h2>Trò chơi: Giải ô chữ</h2><p>Gõ từ (tiếng Việt <b>không dấu</b>) thay cho dấu (?) ở mỗi câu. Giải hết 9 hàng để tìm <b>từ khoá</b> ở cột màu xanh.</p>';
+    var i, j, w, st, c, all = true, kw = "";
+    h += '<table class="oc" style="border-collapse:collapse;margin:8px auto">';
+    for (i = 0; i < OC.length; i++) {
+      w = OC[i][1]; st = OC[i][2];
+      h += '<tr><td style="padding:0 8px;font-weight:bold;color:#e08a00">' + (i + 1) + '</td>';
+      for (j = 0; j < OC_W; j++) {
+        if (j < st || j >= st + w.length) { h += '<td style="width:34px;height:34px"></td>'; continue; }
+        c = (V.ok[i] || OC[i][3].indexOf(j - st) >= 0) ? w.charAt(j - st) : "";
+        h += '<td style="width:34px;height:34px;text-align:center;font-weight:bold;border:2px solid #fff;background:' + (j === OC_COT ? '#b9e4c4' : '#f6c87a') + '">' + c + '</td>';
+      }
+      h += '</tr>';
+      if (!V.ok[i]) { all = false; }
+      kw += V.ok[i] ? w.charAt(OC_COT - st) : "_";
+    }
+    h += '</table><p class="center">Từ khoá: <b style="font-size:30px;letter-spacing:6px">' + kw + '</b></p>';
+    for (i = 0; i < OC.length; i++) {
+      h += '<div class="row"><b>' + (i + 1) + '.</b> ' + OC[i][0] + '<br>' +
+        (V.ok[i] ? '<span class="ok">✔ ' + OC[i][1] + '</span>' :
+        '<input class="txt" id="oc' + i + '" maxlength="12" style="width:220px;text-transform:uppercase" value="' + esc(V.v[i] || "") + '"> <span class="note">(' + OC[i][1].length + ' chữ cái)</span>') + '</div>';
+    }
+    h += '<p class="center"><button class="btn" onclick="A.thDCheck()">Kiểm tra</button></p>' + (V.msg ? '<p class="center err">' + V.msg + '</p>' : '');
+    if (all) { h += congrats('Từ khoá là <b>THƯ ĐIỆN TỬ</b> (THUDIENTU). Xuất sắc!'); }
+    show(h + '</div><p class="center"><button class="btn blue" onclick="A.th()">⟵ Về Thực hành</button></p>');
+  }
+  function thDCheck() {
+    var i, el, sai = 0, all = true;
+    for (i = 0; i < OC.length; i++) {
+      el = $("oc" + i);
+      if (el) { V.v[i] = el.value; if (ocNorm(el.value) === OC[i][1]) { V.ok[i] = true; } else if (el.value) { sai++; } }
+      if (!V.ok[i]) { all = false; }
+    }
+    V.msg = sai ? ("Còn " + sai + " hàng chưa đúng. Nhớ gõ không dấu, viết liền.") : "";
+    if (all) { gameDone("Giải ô chữ"); }
+    thDShow();
+  }
+
+  function vd8() { V = { att: "", pick: false, kq: null }; vdShow(); }
+  function vdShow() {
+    var h = '<div class="card"><h2>Trạm 5 · Vận dụng</h2><p>Bố em đi làm ở thành phố xa. Em vừa được <b>giấy khen học sinh tiến bộ</b>. ' +
+      'Hãy soạn một thư điện tử có gửi kèm ảnh giấy khen để báo tin cho bố (Vận dụng 2, SGK). Địa chỉ của bố: <b>bo.cuaem@hopthutap.vn</b></p>' +
+      '<div class="mail"><div class="top">✏️ Thư mới</div><div style="padding:14px">' +
+      '<div class="row"><label class="f">Người nhận:</label><input class="txt" id="vto" style="width:420px" value="' + esc(V.to || "") + '"></div>' +
+      '<div class="row"><label class="f">Tiêu đề (Chủ đề):</label><input class="txt" id="vsub" style="width:420px" value="' + esc(V.sub || "") + '"></div>' +
+      '<div class="row"><b>Nội dung:</b><br><textarea class="txt" id="vbody">' + esc(V.body || "") + '</textarea></div>' +
+      '<div class="row"><button class="btn gray small" onclick="A.vdAttach()">📎 Đính kèm</button> ' + (V.att ? '<span class="att">📎 ' + esc(V.att) + '</span>' : '') + '</div>';
+    if (V.pick) {
+      var F = ["giay_khen.jpg", "anh_ga_con.jpg", "bai_hat.mp3"], i;
+      h += '<div class="task">Chọn tệp: '; for (i = 0; i < F.length; i++) { h += '<span class="file" onclick="A.vdFile(\'' + F[i] + '\')">' + F[i] + '</span>'; } h += '</div>';
+    }
+    h += '<button class="btn" onclick="A.vdSend()">Gửi ➤</button></div></div>';
+    if (V.kq) {
+      h += '<h3>Máy kiểm tra thư của em:</h3>';
+      var i2; for (i2 = 0; i2 < V.kq.length; i2++) { h += '<div class="' + (V.kq[i2][0] ? 'ok' : 'err') + '">' + (V.kq[i2][0] ? '✔ ' : '✘ ') + V.kq[i2][1] + '</div>'; }
+      var all = true; for (i2 = 0; i2 < V.kq.length; i2++) { if (!V.kq[i2][0]) { all = false; } }
+      h += all ? congrats('Thư rất hay! Bố sẽ vui lắm. Em đã hoàn thành Bài 8.') : '<p class="note">Sửa lại những chỗ chưa đạt rồi nháy Gửi lần nữa.</p>';
+    }
+    show(h + '</div>' + back());
+  }
+  function coLoiGoi(t) {
+    var w = t.split(/[\s.,;:!?()"“”\-–]+/), i;
+    for (i = 0; i < w.length; i++) { if (w[i] === "bố" || w[i] === "ba" || w[i] === "cha") { return true; } }
+    return false;
+  }
+  function vdKeep() { if ($("vto")) { V.to = $("vto").value; V.sub = $("vsub").value; V.body = $("vbody").value; } }
+  function vdAttach() { vdKeep(); V.pick = true; vdShow(); }
+  function vdFile(f) { vdKeep(); V.att = f; V.pick = false; vdShow(); }
+  function vdSend() {
+    vdKeep();
+    var to = trim(V.to).toLowerCase(), b = trim(V.body), bl = b.toLowerCase(), soTu = b ? b.split(/\s+/).length : 0;
+    V.kq = [
+      [to === "bo.cuaem@hopthutap.vn", to.indexOf("@") < 0 ? "Địa chỉ người nhận thiếu kí tự @." : (to === "bo.cuaem@hopthutap.vn" ? "Gửi đúng địa chỉ của bố." : "Địa chỉ của bố chưa đúng.")],
+      [trim(V.sub).length >= 3, trim(V.sub).length >= 3 ? "Có tiêu đề thư." : "Thư cần có tiêu đề, ví dụ: Con được giấy khen."],
+      [coLoiGoi(bl), coLoiGoi(bl) ? "Có lời gọi bố trong thư." : "Thư cần có lời gọi bố ở đầu thư (ví dụ: Bố kính yêu!)."],
+      [soTu >= 12, soTu >= 12 ? "Nội dung đủ ý (" + soTu + " từ)." : "Nội dung còn ngắn (" + soTu + " từ). Em viết thêm ít nhất 12 từ: báo tin, hỏi thăm, lời chúc."],
+      [V.att === "giay_khen.jpg", V.att === "giay_khen.jpg" ? "Đã đính kèm ảnh giấy khen." : (V.att ? "Tệp đính kèm chưa đúng, cần ảnh giấy khen." : "Em chưa đính kèm ảnh giấy khen.")]
+    ];
+    var ok = true, i; for (i = 0; i < V.kq.length; i++) { if (!V.kq[i][0]) { ok = false; } }
+    if (ok) { LP.vdText = "Đến: " + to + " | Tiêu đề: " + trim(V.sub) + " | Nội dung: " + b.replace(/\s+/g, " "); if (!LP.vd) { LP.vd = 1; } ghi("Bài 8 – Hoàn thành Vận dụng"); }
+    vdShow();
+  }
+
+
+  // ---------------- 4. ÔN TẬP ----------------
+  function otStart() { var ord = [], i; for (i = 0; i < LS.ot.length; i++) { ord.push(shuffle(seq(LS.ot[i][1].length))); } V = { i: 0, ord: ord, chon: [], diem: 0 }; otShow(); }
+  function otShow() {
+    var i = V.i, q, h, j, oi, cls, c;
+    if (i >= LS.ot.length) { otEnd(); return; }
+    q = LS.ot[i]; c = V.chon[i];
+    h = '<div class="card"><h2>Trạm 4 · Ôn tập</h2><div class="prog"><div style="width:' + Math.round(i / LS.ot.length * 100) + '%"></div></div>' +
+      '<p><b>Câu ' + (i + 1) + '/' + LS.ot.length + '</b> ' + lvBadge(q[4]) + ' · Điểm: ' + V.diem + '</p><p style="font-size:27px">' + esc(q[0]) + '</p>';
+    for (j = 0; j < q[1].length; j++) {
+      oi = V.ord[i][j]; cls = "opt";
+      if (c !== undefined) { if (oi === q[2]) { cls += " right"; } else if (oi === c) { cls += " wrong"; } }
+      h += '<div class="' + cls + '" onclick="A.otPick(' + oi + ')"><span class="L">' + LET[j] + '</span>' + esc(q[1][oi]) + '</div>';
+    }
+    if (c !== undefined) {
+      h += '<div class="fb ' + (c === q[2] ? 'g">✔ Chính xác! ' : 'r">✘ Chưa đúng. ') + esc(q[3]) + '</div><p class="center"><button class="btn" onclick="A.otNext()">' + (i < LS.ot.length - 1 ? 'Câu tiếp ⟶' : 'Xem kết quả') + '</button></p>';
+    }
+    show(h + '</div>' + back());
+  }
+  function otPick(oi) { if (V.chon[V.i] !== undefined) { return; } V.chon[V.i] = oi; if (oi === LS.ot[V.i][2]) { V.diem++; } otShow(); }
+  function otNext() { V.i++; otShow(); }
+  function otEnd() {
+    var sai = [], i;
+    for (i = 0; i < LS.ot.length; i++) { if (V.chon[i] !== LS.ot[i][2]) { sai.push(i + 1); } }
+    LP.ot.lan++; LP.ot.sai = sai; if (V.diem > LP.ot.best) { LP.ot.best = V.diem; }
+    ghi("Bài " + CUR + " – Ôn tập lần " + LP.ot.lan + ": " + V.diem + "/10" + (sai.length ? " (sai câu " + sai.join(", ") + ")" : ""));
+    var s = saoOT(V.diem);
+    show('<div class="card center"><h2>Kết quả ôn tập</h2><div style="font-size:64px;font-weight:bold;color:#e8382f">' + V.diem + '/10</div>' + stars(s, 3) +
+      '<p>' + (V.diem >= 9 ? 'Xuất sắc!' : (V.diem >= 7 ? 'Khá lắm! Làm lại để đạt 3 sao nhé.' : (V.diem >= 5 ? 'Đạt! Làm lại để có thêm sao nhé.' : 'Cần đúng ít nhất 5 câu để có sao. Em xem lại trạm Khám phá rồi làm lại nhé.'))) + '</p>' +
+      (sai.length ? '<p>Các câu cần xem lại: ' + sai.join(", ") + '</p>' : '') +
+      '<button class="btn orange" onclick="A.otStart()">Làm lại</button></div>' + back());
+  }
+
+  // ---------------- 5. VẬN DỤNG (viết bài) ----------------
+  function soTu(t) { t = trim(t); return t ? t.split(/\s+/).length : 0; }
+  function vdw() { V = { msg: "" }; vdwShow(); }
+  function vdwShow() {
+    var W = LS.vd, h = '<div class="card"><h2>Trạm 5 · Vận dụng</h2><h3>' + esc(W.title) + '</h3><ul>', i;
+    for (i = 0; i < W.prompts.length; i++) { h += '<li>' + W.prompts[i] + '</li>'; }
+    h += '</ul><p class="note">Em làm ở nhà hoặc trên lớp, rồi viết lại câu trả lời, kết quả hoặc những việc em đã làm vào ô dưới đây (ít nhất 10 từ). Thầy cô sẽ đọc bài của em.</p>' +
+      '<textarea class="txt" id="vdt">' + esc(LP.vdText || "") + '</textarea>' +
+      '<p class="center"><button class="btn" onclick="A.vdwSend()">Nộp bài</button></p>' + (V.msg ? '<p class="center ' + (V.msg.charAt(0) === "✔" ? "ok" : "err") + '">' + V.msg + '</p>' : '');
+    if (LP.vd && W.hint && W.hint.length) { h += '<div class="fb g"><b>Gợi ý tham khảo:</b><ul>'; for (i = 0; i < W.hint.length; i++) { h += '<li>' + W.hint[i] + '</li>'; } h += '</ul></div>'; }
+    if (LP.vd) { h += congrats('Em đã hoàn thành trạm Vận dụng!'); }
+    show(h + '</div>' + back());
+  }
+  function vdwSend() {
+    var t = $("vdt").value, n = soTu(t);
+    if (n < 10) { LP.vdText = t; save(); V.msg = "Bài viết còn ngắn (" + n + " từ). Em viết thêm cho đủ ít nhất 10 từ nhé."; }
+    else { LP.vdText = trim(t).replace(/\s+/g, " "); if (!LP.vd) { LP.vd = 1; } ghi("Bài " + CUR + " – Nộp Vận dụng"); V.msg = "✔ Đã nộp bài (" + n + " từ)."; }
+    vdwShow();
+  }
+
+  // ---------------- GIÁO VIÊN ----------------
+  function baoCao() {
+    var L = [], n, x, i, t = tongAll();
+    L.push("HÀNH TRÌNH TIN HỌC 6 – BÁO CÁO TIẾN ĐỘ");
+    L.push("Máy số: " + P.may + "   Học sinh: " + tenHS());
+    L.push("Tổng số sao: " + t[0] + "/" + t[1] + "   (lập lúc " + now() + ")");
+    L.push("");
+    for (n = 1; n <= 17; n++) {
+      x = lp(n);
+      var gs = 0; for (i = 0; i < D.lessons[n].games.length; i++) { gs += x.g[i] ? 1 : 0; }
+      L.push(D.lessons[n].title + ": " + sao(n) + "/" + maxSao(n) + " sao" +
+        (sao(n) ? " | Khởi động " + (x.kd ? "✓" : "–") + " | Khám phá " + (x.kp ? "✓" : "–") + " | Thực hành " + gs + "/" + D.lessons[n].games.length +
+        " | Ôn tập cao nhất " + x.ot.best + "/10 (" + x.ot.lan + " lần" + (x.ot.sai.length ? ", lần gần nhất sai câu " + x.ot.sai.join(", ") : "") + ")" +
+        " | Vận dụng " + (x.vd ? "✓" : "–") : ""));
+      if (x.vdText) { L.push("     Bài vận dụng: " + x.vdText); }
+    }
+    L.push(""); L.push("Nhật kí:"); for (i = 0; i < P.log.length; i++) { L.push("  " + P.log[i]); }
+    return L.join("\r\n");
+  }
+  function gv() {
+    if (trim($("ma").value).toLowerCase() !== MA_GV) { $("merr").innerHTML = "Mã không đúng."; return; }
+    var h = '<div class="card"><h2>Tiến độ học – Máy ' + esc(P.may) + '</h2><p>' + esc(tenHS()) + '</p><table class="kq"><tr><th>Bài</th><th>Sao</th><th>Khởi động</th><th>Khám phá</th><th>Thực hành</th><th>Ôn tập (cao nhất)</th><th>Vận dụng</th></tr>', n, x, i, gs;
+    for (n = 1; n <= 17; n++) {
+      x = lp(n); gs = 0; for (i = 0; i < D.lessons[n].games.length; i++) { gs += x.g[i] ? 1 : 0; }
+      h += '<tr><td>' + esc(D.lessons[n].title) + '</td><td class="center">' + sao(n) + '/' + maxSao(n) + '</td><td class="center">' + (x.kd ? '✓' : '') + '</td><td class="center">' + (x.kp ? '✓' : '') +
+        '</td><td class="center">' + gs + '/' + D.lessons[n].games.length + '</td><td class="center">' + (x.ot.lan ? x.ot.best + '/10' + (x.ot.sai.length ? '<br><small>sai câu ' + x.ot.sai.join(", ") + '</small>' : '') : '') +
+        '</td><td>' + (x.vd ? '✓ ' : '') + (x.vdText ? '<small>' + esc(x.vdText) + '</small>' : '') + '</td></tr>';
+    }
+    h += '</table><p class="center noprint"><button class="btn green" onclick="A.luu()">Lưu tệp .txt</button> <button class="btn blue" onclick="window.print()">In</button> ' +
+      '<button class="btn gray" onclick="A.xoa()">Xoá tiến độ máy này</button></p></div><p class="center noprint"><button class="btn blue" onclick="A.home()">⟵ Trang chủ</button></p>';
+    show(h);
+  }
+  function luu() {
+    var name = "TienDo_Tin6_May" + P.may + ".txt", text = "\ufeff" + baoCao();
+    if (window.navigator && window.navigator.msSaveOrOpenBlob) { window.navigator.msSaveOrOpenBlob(new Blob([text], { type: "text/plain;charset=utf-8" }), name); return; }
+    var a = document.createElement("a");
+    a.href = (window.Blob && window.URL && window.URL.createObjectURL) ? window.URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" })) : "data:text/plain;charset=utf-8," + encodeURIComponent(text);
+    a.download = name; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  }
+  function xoa() {
+    if (!window.confirm("Xoá toàn bộ tiến độ của máy " + P.may + "?")) { return; }
+    var ls = store(); if (ls) { try { ls.removeItem(key(P.may)); } catch (e) { } }
+    login("");
+  }
+
+  // ---------------- cài đặt như app (PWA) ----------------
+  var deferred = null;
+  function isIOS() { return /iphone|ipad|ipod/i.test(navigator.userAgent); }
+  function standalone() { return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true; }
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+    try { navigator.serviceWorker.register("sw.js"); } catch (e) { }
+  }
+  if (window.addEventListener) {
+    window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; $("inst").style.display = "inline-block"; });
+    window.addEventListener("appinstalled", function () { $("inst").style.display = "none"; });
+  }
+  if (isIOS() && !standalone() && location.protocol === "https:") { $("inst").style.display = "inline-block"; }
+  function install() {
+    if (deferred) { deferred.prompt(); deferred = null; $("inst").style.display = "none"; return; }
+    if (isIOS()) { window.alert("Trên iPhone/iPad: mở bằng Safari, nháy nút Chia sẻ (ô vuông có mũi tên lên), chọn \"Thêm vào MH chính\" (Add to Home Screen)."); return; }
+    window.alert("Trên điện thoại Android: mở bằng Chrome, nháy dấu ⋮ góc trên, chọn \"Cài đặt ứng dụng\" hoặc \"Thêm vào màn hình chính\".");
+  }
+
+  login("");
+  return { install: install, login: login, start: start, home: home, open: open, map: map, go: go,
+    kdOpen: kdOpen, kdDone: kdDone, kdPick: kdPick, kdNext: kdNext,
+    kpOpen: kpOpen, kpInput: kpInput, kpPick: kpPick, kpMulti: kpMulti,
+    th: th, game: game, sortSel: sortSel, sortBin: sortBin, orderPick: orderPick, inCheck: inCheck,
+    thBLogin: thBLogin, thBAct: thBAct, thBFile: thBFile, thCPick: thCPick, thDCheck: thDCheck,
+    otStart: otStart, otPick: otPick, otNext: otNext, vdwSend: vdwSend,
+    vdAttach: vdAttach, vdFile: vdFile, vdSend: vdSend,
+    gv: gv, luu: luu, xoa: xoa, _P: function () { return P; } };
+})();
+
+</script>
+</body>
+</html>
